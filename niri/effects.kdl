@@ -1,0 +1,16 @@
+// Global
+window-rule {
+  opacity 0.85
+  draw-border-with-background false
+  background-effect {
+    blur true
+    xray false
+  }
+}
+
+blur {
+  passes 4         // more passes = stronger blur (default: 3)
+  offset 3         // sample distance per pass    (default: 3.0)
+  noise 0          // grain overlay               (default: 0.02)
+  saturation 1.5   // color saturation boost      (default: 1.5)
+}
