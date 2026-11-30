@@ -15,6 +15,7 @@
     pkgs.fastfetch
     pkgs.discord
     pkgs.vscodium
+    pkgs.google-chrome
   ];
 
   programs.kitty = {
