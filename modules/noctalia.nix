@@ -11,7 +11,11 @@
       bar.default = { 
         position = "bottom";
         background_opacity = 0.75;
-        margin_edge = 10;
+        margin_edge = 15;
+        thickness = 42;
+        scale = 0.90;
+        padding = 12;
+        margin_ends = 140;
         start  = ["workspaces"];
         center = ["clock"];
         end    = ["tray" "notifications" "clipboard" "network" "bluetooth" "volume" "brightness" "battery" "control-center" "session"];
@@ -19,6 +23,7 @@
 
       wallpaper.enabled = true;
       theme.source = "wallpaper";
+
       backdrop = {
         enabled = true;
         blur_intensity = 0.5;    # 0.0 = no blur, 1.0 = maximum blur

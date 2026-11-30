@@ -11,12 +11,32 @@
   home.packages = [
     pkgs.xwayland-satellite
     pkgs.brightnessctl
+    pkgs.adw-gtk3
+    pkgs.gtk3
+    pkgs.gtk4
+    pkgs.kdePackages.kcolorscheme
+    pkgs.qt6Packages.qt6ct
+    
     pkgs.btop
     pkgs.fastfetch
+    pkgs.codex
+
+    # apps
     pkgs.discord
     pkgs.vscodium
+    pkgs.nwg-displays
     pkgs.google-chrome
   ];
+
+  dconf.settings."org/gnome/desktop/interface".gtk-theme = "adw-gtk3-dark";
+
+  qt = {
+    enable = true;
+    platformTheme = {
+      name = "qt6ct";
+      package = pkgs.qt6Packages.qt6ct;
+    };
+  };
 
   programs.kitty = {
     enable = true;
@@ -39,9 +59,9 @@
 
     shellAliases = {
       c = "clear";
-      # test = "sudo nixos-rebuild test --flake "path:$HOME/.config/nixos#nixos"";
-      # switch = "sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos"";
-      # update = "sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos" --upgrade";
+      nix-test = ''sudo nixos-rebuild test --flake "path:$HOME/.config/nixos#nixos"'';
+      switch = ''sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos"'';
+      update = ''nix flake update --flake "path:$HOME/.config/nixos" && sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos"'';
     };
 
     history = {
