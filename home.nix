@@ -9,6 +9,7 @@
 
   home.stateVersion = "26.05";
   home.packages = [
+    pkgs.nerd-fonts.jetbrains-mono
     pkgs.xwayland-satellite
     pkgs.brightnessctl
     pkgs.adw-gtk3
@@ -28,6 +29,7 @@
     pkgs.google-chrome
   ];
 
+  fonts.fontconfig.enable = true;
   dconf.settings."org/gnome/desktop/interface".gtk-theme = "adw-gtk3-dark";
 
   qt = {
