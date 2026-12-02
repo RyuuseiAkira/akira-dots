@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T14:50:00Z",
+  "title": "Design System: Noctalia Wayfinding Rail",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Dynamic Wallpaper Primary",
+        "canonical": "var(--noctalia-primary)",
+        "tonalRamp": [
+          "color-mix(in oklch, var(--noctalia-primary) 22%, black)",
+          "color-mix(in oklch, var(--noctalia-primary) 40%, black)",
+          "color-mix(in oklch, var(--noctalia-primary) 62%, black)",
+          "color-mix(in oklch, var(--noctalia-primary) 82%, black)",
+          "var(--noctalia-primary)",
+          "color-mix(in oklch, var(--noctalia-primary) 82%, white)",
+          "color-mix(in oklch, var(--noctalia-primary) 58%, white)",
+          "color-mix(in oklch, var(--noctalia-primary) 28%, white)"
+        ]
+      },
+      "on_primary": {
+        "role": "primary",
+        "displayName": "On-Primary Ink",
+        "canonical": "var(--noctalia-on-primary)",
+        "tonalRamp": [
+          "color-mix(in oklch, var(--noctalia-on-primary) 25%, black)",
+          "color-mix(in oklch, var(--noctalia-on-primary) 45%, black)",
+          "color-mix(in oklch, var(--noctalia-on-primary) 65%, black)",
+          "color-mix(in oklch, var(--noctalia-on-primary) 82%, black)",
+          "var(--noctalia-on-primary)",
+          "color-mix(in oklch, var(--noctalia-on-primary) 82%, white)",
+          "color-mix(in oklch, var(--noctalia-on-primary) 58%, white)",
+          "color-mix(in oklch, var(--noctalia-on-primary) 28%, white)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Matte Bar & Chrome Ground",
+        "canonical": "var(--noctalia-surface)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-surface-container-highest)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-surface)"
+        ]
+      },
+      "surface_container_low": {
+        "role": "neutral",
+        "displayName": "Empty Workspace Recess",
+        "canonical": "var(--noctalia-surface-container-low)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-surface-container-highest)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-surface)"
+        ]
+      },
+      "surface_container_high": {
+        "role": "neutral",
+        "displayName": "Quarantined Structural Plate",
+        "canonical": "var(--noctalia-surface-container-high)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-surface-container-highest)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-surface)"
+        ]
+      },
+      "outline_variant": {
+        "role": "neutral",
+        "displayName": "Hairline Perimeter & Route Rule",
+        "canonical": "var(--noctalia-outline-variant)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-surface-container-highest)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-surface)"
+        ]
+      },
+      "on_surface": {
+        "role": "neutral",
+        "displayName": "Primary Readout Ink",
+        "canonical": "var(--noctalia-on-surface)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-surface-container-highest)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-surface)"
+        ]
+      },
+      "on_surface_variant": {
+        "role": "neutral",
+        "displayName": "Quiet Metadata & Trigger Ink",
+        "canonical": "var(--noctalia-on-surface-variant)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-surface-container-highest)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-surface)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Workspace Hover Fill",
+        "canonical": "var(--noctalia-hover)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-hover)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-hover)"
+        ]
+      },
+      "on_hover": {
+        "role": "neutral",
+        "displayName": "Workspace Hover Ink",
+        "canonical": "var(--noctalia-on-hover)",
+        "tonalRamp": [
+          "var(--noctalia-surface)",
+          "var(--noctalia-surface-container-low)",
+          "var(--noctalia-surface-container)",
+          "var(--noctalia-surface-container-high)",
+          "var(--noctalia-hover)",
+          "var(--noctalia-outline-variant)",
+          "var(--noctalia-on-surface-variant)",
+          "var(--noctalia-on-hover)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Signal Alert Vermilion",
+        "canonical": "var(--noctalia-error)",
+        "tonalRamp": [
+          "color-mix(in oklch, var(--noctalia-error) 22%, black)",
+          "color-mix(in oklch, var(--noctalia-error) 40%, black)",
+          "color-mix(in oklch, var(--noctalia-error) 62%, black)",
+          "color-mix(in oklch, var(--noctalia-error) 82%, black)",
+          "var(--noctalia-error)",
+          "color-mix(in oklch, var(--noctalia-error) 82%, white)",
+          "color-mix(in oklch, var(--noctalia-error) 58%, white)",
+          "color-mix(in oklch, var(--noctalia-error) 28%, white)"
+        ]
+      },
+      "on_error": {
+        "role": "error",
+        "displayName": "On-Error Cap Ink",
+        "canonical": "var(--noctalia-on-error)",
+        "tonalRamp": [
+          "color-mix(in oklch, var(--noctalia-on-error) 25%, black)",
+          "color-mix(in oklch, var(--noctalia-on-error) 45%, black)",
+          "color-mix(in oklch, var(--noctalia-on-error) 65%, black)",
+          "color-mix(in oklch, var(--noctalia-on-error) 82%, black)",
+          "var(--noctalia-on-error)",
+          "color-mix(in oklch, var(--noctalia-on-error) 82%, white)",
+          "color-mix(in oklch, var(--noctalia-on-error) 58%, white)",
+          "color-mix(in oklch, var(--noctalia-on-error) 28%, white)"
+        ]
+      },
+      "error_container": {
+        "role": "error",
+        "displayName": "Privacy Stamp Container",
+        "canonical": "var(--noctalia-error-container)",
+        "tonalRamp": [
+          "color-mix(in oklch, var(--noctalia-error-container) 25%, black)",
+          "color-mix(in oklch, var(--noctalia-error-container) 45%, black)",
+          "color-mix(in oklch, var(--noctalia-error-container) 70%, black)",
+          "var(--noctalia-error-container)",
+          "color-mix(in oklch, var(--noctalia-error-container) 82%, white)",
+          "color-mix(in oklch, var(--noctalia-error-container) 62%, white)",
+          "color-mix(in oklch, var(--noctalia-error-container) 42%, white)",
+          "var(--noctalia-on-error-container)"
+        ]
+      },
+      "on_error_container": {
+        "role": "error",
+        "displayName": "Privacy Stamp Ink",
+        "canonical": "var(--noctalia-on-error-container)",
+        "tonalRamp": [
+          "var(--noctalia-error-container)",
+          "color-mix(in oklch, var(--noctalia-on-error-container) 25%, black)",
+          "color-mix(in oklch, var(--noctalia-on-error-container) 45%, black)",
+          "color-mix(in oklch, var(--noctalia-on-error-container) 65%, black)",
+          "color-mix(in oklch, var(--noctalia-on-error-container) 82%, black)",
+          "var(--noctalia-on-error-container)",
+          "color-mix(in oklch, var(--noctalia-on-error-container) 70%, white)",
+          "color-mix(in oklch, var(--noctalia-on-error-container) 35%, white)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Clock Anchor (Title)",
+        "purpose": "Centered 24h time readout ({:%H:%M}) at 1.06x scale with tnum tabular figures."
+      },
+      "body": {
+        "displayName": "Telemetry & Shell (Body)",
+        "purpose": "Bold 700 volume/battery telemetry readouts and 14px shell panel/OSD/toast labels."
+      },
+      "label": {
+        "displayName": "Workspace Route ID (Label)",
+        "purpose": "Centered 1-2 character workspace route identifiers and '/' dividers at 13.56px effective size."
+      },
+      "meta": {
+        "displayName": "Metadata & Divider (Meta)",
+        "purpose": "Resting bar base weight (500) for structural separators ('|') and secondary media/drawer labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "accordion-reveal",
+        "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Horizontal clip expansion for left-drawer and right-drawer after an 80ms hover dwell (accordion_duration = 200, accordion_delay_ms = 80)."
+      },
+      {
+        "name": "network-peek",
+        "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Inline label reveal on network widget hover after a 100ms delay (peek_delay_ms = 100)."
+      },
+      {
+        "name": "hover-highlight",
+        "value": "100ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Per-widget 0.10-alpha foreground hover box fade (Style::animFast = 100ms, EaseOutCubic)."
+      },
+      {
+        "name": "workspace-transition",
+        "value": "200ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Workspace slot state and focus crossfade (Style::animNormal = 200ms, EaseOutCubic)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "eDP-1",
+        "value": "1745px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bottom Wayfinding Rail",
+      "kind": "nav",
+      "refersTo": "bar-rail",
+      "description": "Flush 36px bottom-edge status rail dividing workspaces/left-drawer, centered clock, and right-drawer/privacy/telemetry/session.",
+      "html": "<nav class=\"ds-bar-rail\" aria-label=\"Status bar\"><div class=\"ds-bar-lane\"><span class=\"ds-ws-chip ds-ws-chip--active\">2</span><span class=\"ds-ws-sep\">/</span><span class=\"ds-ws-chip\">3</span></div><div class=\"ds-bar-clock\">21:14</div><div class=\"ds-bar-lane\"><span class=\"ds-bay-stub\">65% | 84%</span><span class=\"ds-cap-stub\" aria-label=\"Session\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v10\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/></svg></span></div></nav>",
+      "css": ".ds-bar-rail { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 36px; padding: 0 8px; background: color-mix(in srgb, var(--noctalia-surface) 96%, transparent); color: var(--noctalia-on-surface); border: 1px solid var(--noctalia-outline-variant); border-radius: 0; font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; } .ds-bar-lane { display: inline-flex; align-items: center; gap: 8px; } .ds-ws-chip { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; font-size: 13.56px; font-weight: 700; background: var(--noctalia-surface-container-high); color: var(--noctalia-on-surface); } .ds-ws-chip--active { background: var(--noctalia-primary); color: var(--noctalia-on-primary); } .ds-ws-sep { color: var(--noctalia-outline-variant); font-size: 13.56px; font-weight: 700; } .ds-bar-clock { font-size: 14.84px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-bay-stub { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; background: var(--noctalia-surface-container-high); border: 1px solid var(--noctalia-outline-variant); font-weight: 700; } .ds-cap-stub { display: inline-flex; align-items: center; justify-content: center; height: 28px; width: 34px; background: var(--noctalia-error); color: var(--noctalia-on-error); font-weight: 700; }"
+    },
+    {
+      "name": "Workspace Block (Active)",
+      "kind": "button",
+      "refersTo": "workspace-block-active",
+      "description": "Focused 23x23px 1:1 square workspace badge stamped in primary with on_primary numeric ID.",
+      "html": "<button type=\"button\" class=\"ds-ws-active\" aria-current=\"page\">2</button>",
+      "css": ".ds-ws-active { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; padding: 0; border: none; border-radius: 0; background: var(--noctalia-primary); color: var(--noctalia-on-primary); font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 13.56px; font-weight: 700; line-height: 1; cursor: pointer; transition: background 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-ws-active:hover { background: var(--noctalia-hover); color: var(--noctalia-on-hover); } .ds-ws-active:focus-visible { outline: 2px solid var(--noctalia-on-surface); outline-offset: 1px; }"
+    },
+    {
+      "name": "Workspace Block (Occupied)",
+      "kind": "button",
+      "refersTo": "workspace-block-occupied",
+      "description": "Occupied inactive 23x23px square workspace cell in surface_container_high.",
+      "html": "<button type=\"button\" class=\"ds-ws-occupied\">1</button>",
+      "css": ".ds-ws-occupied { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; padding: 0; border: none; border-radius: 0; background: var(--noctalia-surface-container-high); color: var(--noctalia-on-surface); font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 13.56px; font-weight: 700; line-height: 1; cursor: pointer; transition: background 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-ws-occupied:hover { background: var(--noctalia-hover); color: var(--noctalia-on-hover); } .ds-ws-occupied:focus-visible { outline: 2px solid var(--noctalia-primary); outline-offset: 1px; }"
+    },
+    {
+      "name": "Workspace Block (Empty)",
+      "kind": "button",
+      "refersTo": "workspace-block-empty",
+      "description": "Unoccupied 23x23px square workspace slot rendered in surface_container_low at 0.55 fill alpha.",
+      "html": "<button type=\"button\" class=\"ds-ws-empty\">4</button>",
+      "css": ".ds-ws-empty { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; padding: 0; border: none; border-radius: 0; background: color-mix(in srgb, var(--noctalia-surface-container-low) 55%, transparent); color: var(--noctalia-on-surface); font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 13.56px; font-weight: 700; line-height: 1; cursor: pointer; transition: background 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-ws-empty:hover { background: var(--noctalia-hover); color: var(--noctalia-on-hover); } .ds-ws-empty:focus-visible { outline: 2px solid var(--noctalia-primary); outline-offset: 1px; }"
+    },
+    {
+      "name": "Center Time Anchor",
+      "kind": "custom",
+      "refersTo": "clock-readout",
+      "description": "Unboxed 24h tabular clock anchor centered horizontally along the rail.",
+      "html": "<button type=\"button\" class=\"ds-clock\" title=\"Tuesday, 01 Dec 2026\">21:14</button>",
+      "css": ".ds-clock { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 6px; border: none; border-radius: 0; background: transparent; color: var(--noctalia-on-surface); font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 14.84px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; cursor: pointer; transition: background 100ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-clock:hover { background: color-mix(in srgb, var(--noctalia-on-surface) 10%, transparent); } .ds-clock:focus-visible { outline: 2px solid var(--noctalia-primary); outline-offset: -2px; }"
+    },
+    {
+      "name": "Hover Accordion Drawer",
+      "kind": "nav",
+      "refersTo": "drawer-accordion",
+      "description": "Transparent 0.0-opacity hover drawer revealing uniform 16px icon-only utilities after an 80ms dwell.",
+      "html": "<div class=\"ds-drawer\" tabindex=\"0\" aria-label=\"Tray, Clipboard, Network, Bluetooth, Caffeine, Brightness\"><div class=\"ds-drawer-items\"><span class=\"ds-drawer-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12.55a11 11 0 0 1 14.08 0\"/><path d=\"M8.53 16.11a6 6 0 0 1 6.95 0\"/><circle cx=\"12\" cy=\"20\" r=\"1\"/></svg></span><span class=\"ds-drawer-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41\"/></svg></span></div><span class=\"ds-drawer-chevron\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m15 18-6-6 6-6\"/></svg></span></div>",
+      "css": ".ds-drawer { display: inline-flex; align-items: center; height: 28px; padding: 0 4px; gap: 8px; background: transparent; border-radius: 0; color: var(--noctalia-on-surface-variant); cursor: pointer; } .ds-drawer-items { display: inline-flex; align-items: center; gap: 8px; max-width: 0; opacity: 0; overflow: hidden; color: var(--noctalia-on-surface); transition: max-width 200ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, opacity 200ms cubic-bezier(0.22, 1, 0.36, 1) 80ms; } .ds-drawer:hover .ds-drawer-items, .ds-drawer:focus-visible .ds-drawer-items { max-width: 120px; opacity: 1; } .ds-drawer-chevron, .ds-drawer-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; transition: background 100ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-drawer-chevron:hover, .ds-drawer-icon:hover { background: color-mix(in srgb, var(--noctalia-on-surface) 10%, transparent); } .ds-drawer:focus-visible { outline: 2px solid var(--noctalia-primary); outline-offset: -2px; }"
+    },
+    {
+      "name": "Privacy Alert Stamp",
+      "kind": "chip",
+      "refersTo": "privacy-stamp",
+      "description": "Active-only high-contrast capture stamp in error_container with 1px error border.",
+      "html": "<button type=\"button\" class=\"ds-privacy\" aria-label=\"Microphone capture active\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/></svg></button>",
+      "css": ".ds-privacy { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 6px; background: var(--noctalia-error-container); color: var(--noctalia-on-error-container); border: 1px solid var(--noctalia-error); border-radius: 0; cursor: pointer; transition: filter 100ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-privacy:hover { filter: brightness(1.08); } .ds-privacy:focus-visible { outline: 2px solid var(--noctalia-error); outline-offset: 1px; }"
+    },
+    {
+      "name": "Quarantined Telemetry Bay",
+      "kind": "card",
+      "refersTo": "telemetry-bay",
+      "description": "Solid surface_container_high right telemetry housing uniting volume and battery readouts across an on_surface_variant pipe divider.",
+      "html": "<div class=\"ds-telemetry\"><button type=\"button\" class=\"ds-tel-cell\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M15.54 8.46a5 5 0 0 1 0 7.07\"/><path d=\"M19.07 4.93a10 10 0 0 1 0 14.14\"/></svg><span>65%</span></button><span class=\"ds-tel-sep\" aria-hidden=\"true\">|</span><button type=\"button\" class=\"ds-tel-cell\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"16\" height=\"10\" x=\"2\" y=\"7\"/><line x1=\"22\" x2=\"22\" y1=\"11\" y2=\"13\"/><line x1=\"6\" x2=\"6\" y1=\"10\" y2=\"14\"/><line x1=\"10\" x2=\"10\" y1=\"10\" y2=\"14\"/></svg><span>84%</span></button></div>",
+      "css": ".ds-telemetry { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; gap: 8px; background: var(--noctalia-surface-container-high); color: var(--noctalia-on-surface); border: 1px solid var(--noctalia-outline-variant); border-radius: 0; font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 14px; } .ds-tel-cell { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 4px; border: none; border-radius: 0; background: transparent; color: inherit; font-family: inherit; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; transition: background 100ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-tel-cell:hover { background: color-mix(in srgb, var(--noctalia-on-surface) 10%, transparent); } .ds-tel-cell:focus-visible { outline: 2px solid var(--noctalia-primary); outline-offset: -2px; } .ds-tel-sep { color: var(--noctalia-on-surface-variant); font-weight: 500; user-select: none; }"
+    },
+    {
+      "name": "Session Exit Cap",
+      "kind": "button",
+      "refersTo": "session-cap",
+      "description": "Solid error terminal cap anchoring the rightmost edge of the bottom rail.",
+      "html": "<button type=\"button\" class=\"ds-session\" aria-label=\"Session menu\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v10\"/><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/></svg></button>",
+      "css": ".ds-session { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 28px; padding: 0 9px; background: var(--noctalia-error); color: var(--noctalia-on-error); border: none; border-radius: 0; cursor: pointer; transition: filter 100ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-session:hover { filter: brightness(1.08); } .ds-session:focus-visible { outline: 2px solid var(--noctalia-on-surface); outline-offset: 1px; }"
+    },
+    {
+      "name": "Solid Shell Panel Surface",
+      "kind": "card",
+      "refersTo": "shell-panel-surface",
+      "description": "Zero-radius, shadowless opaque panel, OSD, and notification card framed by a 1px outline_variant hairline.",
+      "html": "<section class=\"ds-panel\" aria-label=\"Audio Control Panel\"><header class=\"ds-panel-head\"><span>AUDIO</span><span class=\"ds-panel-badge\">65%</span></header><div class=\"ds-panel-meter\"><div class=\"ds-panel-fill\"></div></div></section>",
+      "css": ".ds-panel { display: flex; flex-direction: column; gap: 12px; width: 280px; padding: 14px; background: var(--noctalia-surface); color: var(--noctalia-on-surface); border: 1px solid var(--noctalia-outline-variant); border-radius: 0; box-shadow: none; font-family: 'JetBrainsMono Nerd Font Propo', 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; } .ds-panel-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--noctalia-outline-variant); font-weight: 700; } .ds-panel-badge { padding: 2px 6px; background: var(--noctalia-primary); color: var(--noctalia-on-primary); font-size: 13.56px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-panel-meter { width: 100%; height: 10px; background: var(--noctalia-surface-container-high); border: 1px solid var(--noctalia-outline-variant); } .ds-panel-fill { width: 65%; height: 100%; background: var(--noctalia-primary); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Vignelli Subway Wayfinding Rail",
+    "overview": "Built for a single-user NixOS + Niri scrollable-tiling Wayland workstation (`eDP-1` `1920×1080` at `1.1×`, ~`1745×982` logical px), this system treats the desktop status surface as an architectural transit fascia rather than a floating translucent dock. Every structural decision stems from Massimo Vignelli's Modernist wayfinding discipline (`seed:23551e69b21f390a`, `Operate` mode), refined by four rejected challengers: tabular concourse stability (`signals-instruments-split-flap-concourse`), a binary 700/500 weight ladder (`emigre-bitmap-specimen`), non-vanishing semantic alert stamping (`vernacular-ephemera-jet-age-ticket-wallet`), and strict color quarantine (`rw-lexicon-shoulder-and-plate`).\n\nAt rest, the `36px` bottom rail reserves screen edge space continuously and presents only five glanceable anchors—workspace route squares, a centered `24h` tabular clock, a bordered right telemetry bay (`volume | battery`), and a solid session exit cap—while tucking secondary utilities inside flat `200ms` hover accordions. The shipped `modules/noctalia.nix` artifact rejects floating island margins, rounded pill capsules, compositor blur, drop shadows, circular avatars/album art, and static hardcoded themes; unlike the illustrative `assigned.html` direction sketch (which previewed static dark hexes, zero-padded `\"01 / 02\"` tags, `\"VOL\"`/`\"BAT\"` text prefixes, and inline drawer hint copy), the compiled Noctalia `5.6.0` configuration binds exclusively to dynamic wallpaper Material 3 semantic roles, `label_source = \"id\"`, glyph-plus-percentage telemetry, and `16px` chevron triggers with hover tooltips.",
+    "keyCharacteristics": [
+      "Flush edge-to-edge `36px` bottom-edge layer-shell rail (`margin_edge = 0`, `margin_ends = 0`, `reserve_space = true`, `auto_hide = false`).",
+      "Strict `0px` orthogonal geometry across bar capsules, `23×23px` `1:1` square workspace blocks, panels, OSDs, notification toasts, avatars, and album art (`corner_radius_scale = 0.0`).",
+      "Dynamic wallpaper color authority (`theme.source = \"wallpaper\"`, `mode = \"dark\"`, `wallpaper_scheme = \"vibrant\"` in `settings.toml`) with zero hardcoded hex values.",
+      "Opaque matte surface stepping (`surface` at `0.96`, `surface_container_high`, `surface_container_low` at `0.55` alpha) paired with `1px` `outline_variant` borders and zero shadows or compositor blur.",
+      "Single monospaced typeface (`JetBrainsMono Nerd Font Propo`) divided into a two-rung `700`/`500` weight ladder with `tnum` tabular numerals on the clock.",
+      "Quiet peripheral drawers (`left-drawer` and `right-drawer` at `0.0` opacity, `200ms` reveal after `80ms` hover delay) exposing uniform `16px` icon-only secondary utilities."
+    ],
+    "rules": [
+      {
+        "name": "The Wallpaper Role Authority Rule",
+        "body": "Every surface, border, and ink binding in `modules/noctalia.nix` must reference Noctalia's snake_case Material 3 role tokens resolved from `theme.source = \"wallpaper\"`, never hardcoded static hex or RGB values.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quarantined Signal Rule",
+        "body": "Chromatic accent fills on the resting rail are restricted to the single focused workspace (`primary`), the active privacy stamp (`error_container` + `error` border), and the right-edge `session` exit cap (`error`), leaving the rest of the rail strictly achromatic-neutral (`surface*`, `on_surface*`, `outline_variant`).",
+        "section": "colors"
+      },
+      {
+        "name": "The Non-Vanishing Fault Rule",
+        "body": "Muted audio (`volume.mute_color = \"error\"`, `hide_label_when_muted = false`) and low battery (`battery.warning_color = \"error\"`) keep their numeric percentage visible inside the `surface_container_high` telemetry bay and shift ink to `error` rather than hiding or dimming the readout.",
+        "section": "colors"
+      },
+      {
+        "name": "The Binary Weight Ladder Rule",
+        "body": "Bar typography uses strictly `700` for primary glance anchors (`workspaces`, `clock`, `volume`, `battery`) and `500` for base metadata and separators (`bar.default.font_weight = 500`, `telemetry-sep`), with zero intermediate `600` or light `300` weights.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Time Discipline Rule",
+        "body": "The centered `clock` always formats `{:%H:%M}` with `tnum` tabular numerals at `font_scale = 1.06` (`14.84px`) and moves weekday/date detail (`{:%A, %d %b %Y}`) into the hover tooltip so digit changes never shift adjacent lanes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Margin Flush Rail Rule",
+        "body": "`margin_edge = 0`, `margin_ends = 0`, `reserve_space = true`, and `auto_hide = false` keep the `36px` bar permanently anchored to the bottom screen edge, never floating over tiled Niri columns.",
+        "section": "layout"
+      },
+      {
+        "name": "The Quiet Periphery Accordion Rule",
+        "body": "Secondary utilities stay collapsed behind `16px` directional chevrons (`left-drawer-arrow`, `right-drawer-arrow`) at rest, reveal only after an `80ms` hover dwell over `200ms` (`opacity = 0.0` transparent group), and remain icon-only (`brightness.show_label = false`, `network.show_label = false`, `network.show_vpn_label = false`, `bluetooth` label off) at uniform `16px` glyph density.",
+        "section": "layout"
+      },
+      {
+        "name": "The Shadowless Tonal Step Rule",
+        "body": "All bar elements, attached or floating panels, popups, OSDs, and notification toasts render flat with zero drop shadows and zero backdrop blur; visual separation comes solely from opaque `surface*` contrast steps and `1px` `outline_variant` borders.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Zero-Radius Orthogonality Rule",
+        "body": "`radius = 0` and `shell.corner_radius_scale = 0.0` mandate sharp `0px` corners on every Noctalia rail, bay, stamp, panel, popup, avatar, and album art frame.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep `theme.source = \"wallpaper\"` and express every Noctalia surface, border, and foreground strictly through semantic Material 3 role tokens (`surface`, `surface_container_low`, `surface_container_high`, `outline_variant`, `on_surface`, `on_surface_variant`, `primary`, `error`, `error_container`, `on_error_container`).",
+      "Do preserve `0px` square geometry across the entire shell (`bar.default.radius = 0`, `capsule_radius = 0.0`, `shell.corner_radius_scale = 0.0`, `circular_avatar = false`, `circular_album_art = false`).",
+      "Do keep the `36px` bar flush on the bottom edge (`position = \"bottom\"`, `reserve_space = true`, `auto_hide = false`, `margin_edge = 0`, `margin_ends = 0`) with `1px` `outline_variant` framing and `background_opacity = 0.96`.",
+      "Do maintain the binary `700`/`500` `JetBrainsMono Nerd Font Propo` weight split, `tnum` `{:%H:%M}` clock at `1.06×`, and `23×23px` `1:1` `regular` workspace squares with `\"/\"` dividers.",
+      "Do keep secondary widgets inside flat `200ms` hover accordions (`opacity = 0.0`, `accordion_delay_ms = 80`) as uniform `16px` icon-only controls with descriptive chevron tooltips (`brightness.show_label = false`, `network.show_label = false`).",
+      "Do validate every change to `modules/noctalia.nix` with `noctalia config validate` (`checkConfig = true`) while leaving `home.nix` and Niri `.kdl` files untouched."
+    ],
+    "donts": [
+      "Don't invent or hardcode static hex palettes in `modules/noctalia.nix` or override `theme.source = \"wallpaper\"`.",
+      "Don't add floating margins (`margin_edge > 0`, `margin_ends > 0`), rounded corners (`radius > 0`, `corner_radius_scale > 0`), pill capsules (`capsule = true` bar-wide), drop shadows (`shadow = true`, `popup_shadows = true`), or compositor blur (`compositor_blur = true`) on the bar or panels.",
+      "Don't hide `volume` or `battery` percentages on mute or warning states (`hide_label_when_muted = false`), or strip the `surface_container_high` telemetry bay enclosure.",
+      "Don't turn `right-drawer` utilities into verbose inline text labels (`show_label = true` on brightness/network) or remove the descriptive hover tooltips on `left-drawer-arrow` and `right-drawer-arrow`.",
+      "Don't introduce intermediate font weights (`600`), 12-hour AM/PM clock formats (`{:%I:%M %p}`), or seconds counters on the resting clock.",
+      "Don't modify `/home/akira/.config/nixos/home.nix` or Niri `.kdl` configs (`niri/*.kdl`) to enforce bar aesthetics; Niri's `20px` window corners and `0.85` window blur remain independent of Noctalia's `0px` chrome."
+    ]
+  }
+}

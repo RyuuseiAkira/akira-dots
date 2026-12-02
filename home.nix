@@ -21,6 +21,7 @@
     pkgs.btop
     pkgs.fastfetch
     pkgs.codex
+    pkgs.antigravity-cli
 
     # apps
     pkgs.discord
