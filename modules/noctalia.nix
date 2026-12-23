@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 let
-  barPreset = import ./noctalia-bars/serpantinum.nix;
+  barPreset = import ./noctalia-bars/akirabar.nix;
 in
 {
   imports = [ inputs.noctalia.homeModules.default ];
@@ -20,6 +20,7 @@ in
 
       wallpaper.enabled = true;
       theme.source = "wallpaper";
+      theme.wallpaper_scheme = "m3-tonal-spot";
 
       backdrop = {
         enabled = true;

@@ -1,6 +1,6 @@
 {
   bar.default = {
-    position = "top";
+    position = "bottom";
     reserve_space = true;
     auto_hide = false;
 
@@ -22,14 +22,15 @@
     font_family = "JetBrainsMono Nerd Font Propo";
     font_weight = 600;
     font_scale = 1.0;
+    color = "primary";
 
     capsule = false;
     hover_highlight = true;
     show_tooltip = true;
 
-    start = [ "workspaces" "audio_visualizer" ];
+    start = [ "workspaces" ];
     center = [ "clock" ];
-    end = [ "tray" "privacy" "cpu" "temp" "ram" "keyboard_layout" "network" "bluetooth" "volume" "battery" "session" ];
+    end = [ "tray" "privacy" "network" "bluetooth" "volume" "battery" "session" ];
   };
 
   widget = {
@@ -42,69 +43,38 @@
       active_pill_size = 2.1;
       inactive_pill_size = 1.0;
       focused_color = "primary";
-      occupied_color = "on_surface_variant";
-      empty_color = "surface_container_highest";
+      occupied_color = "primary";
+      empty_color = "primary";
       urgent_color = "error";
       change_color_on_hover = true;
       focused_output_only = false;
       show_tooltip = true;
     };
 
-    audio_visualizer = {
-      width = 84;
-      bands = 12;
-      centered = true;
-      show_wave = false;
-      show_when_idle = true;
-    };
-
     clock = {
       format = "{:%H:%M}";
       tooltip_format = "{:%A, %d %B %Y}";
       font_weight = 700;
-      font_scale = 1.12;
+      font_scale = 1.0;
+    };
+
+    tray = {
+      drawer = false;
+      peek = true;
+      peek_delay_ms = 100;
+      glyph_position = "after";
+      capsule = true;
+      capsule_opacity = 0.0;
+      capsule_padding = 0.0;
     };
 
     privacy = {
       hide_inactive = true;
     };
 
-    cpu = {
-      visualization = "none";
-      show_glyph = true;
-      show_value = true;
-      peek = true;
-      peek_delay_ms = 100;
-    };
-
-    temp = {
-      visualization = "none";
-      show_glyph = true;
-      show_value = true;
-      peek = true;
-      peek_delay_ms = 100;
-    };
-
-    ram = {
-      stat = "ram_pct";
-      visualization = "none";
-      show_glyph = true;
-      show_value = true;
-      peek = true;
-      peek_delay_ms = 100;
-    };
-
-    keyboard_layout = {
-      hide_when_single_layout = true;
-      show_glyph = false;
-      show_label = true;
-      display = "short";
-      font_weight = 700;
-    };
-
     network = {
-      show_label = true;
-      peek = true;
+      show_label = false;
+      peek = false;
       peek_delay_ms = 100;
       vpn_status = "both";
       show_vpn_label = false;

@@ -62,9 +62,9 @@
 
     shellAliases = {
       c = "clear";
-      nix-test = ''sudo nixos-rebuild test --flake "path:$HOME/.config/nixos#nixos"'';
+      test = ''sudo nixos-rebuild test --flake "path:$HOME/.config/nixos#nixos"'';
       switch = ''sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos"'';
-      update = ''nix flake update --flake "path:$HOME/.config/nixos" && sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos"'';
+      update = ''sudo nix flake update --flake "path:$HOME/.config/nixos" && sudo nixos-rebuild switch --flake "path:$HOME/.config/nixos#nixos"'';
     };
 
     history = {
