@@ -52,7 +52,7 @@
     };
 
     clock = {
-      format = "{:%H:%M}";
+      format = "{:%I:%M}";
       tooltip_format = "{:%A, %d %B %Y}";
       font_weight = 700;
       font_scale = 1.0;
