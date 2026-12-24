@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
 let
   barPreset = import ./noctalia-bars/akirabar.nix;
@@ -10,12 +10,32 @@ in
     enable = true;
     systemd.enable = true;
 
-    settings = barPreset // {
+    settings = lib.recursiveUpdate barPreset {
       plugins = {
         enabled = [
 
         ];
         auto_update = "all";
+      };
+
+      shell = {
+        polkit_agent = true;
+        greeter_sync.auto_sync = true;
+      };
+
+      idle.behavior = {
+        lock = {
+          enabled = true;
+          timeout = 500.0;
+        };
+        screen-off = {
+          enabled = true;
+          timeout = 760.0;
+        };
+        lock-and-suspend = {
+          enabled = true;
+          timeout = 1100.0;
+        };
       };
 
       wallpaper.enabled = true;

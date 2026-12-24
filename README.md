@@ -1,53 +1,160 @@
-# Niri and Noctalia setup on NixOS
+# NixOS + Niri + Noctalia Configuration
 
-**Current step is 5.** Back up the configuration in this repository to GitHub.
+A standalone, modular **NixOS + Home Manager** flake built around **Niri** and the **Noctalia** ecosystem — no GNOME or GDM dependency.
 
-When I say **done**, mark the current step complete and show me the next one. When I ask a question, stay on the current step, explain it in plain language, and use an Arch comparison or a small example if it helps. Show me where each change goes, what each line does, and how to verify it. Update this checklist as we go.
+## Stack
 
-## Checklist
+| Component | Tool |
+| --- | --- |
+| Compositor | [Niri](https://github.com/YaLTeR/niri) (with `xwayland-satellite` and `xdg-desktop-portal-gnome`/`gtk`) |
+| Shell / Bar / Polkit / Lock / Idle / Clipboard | [Noctalia](https://github.com/noctalia-dev/noctalia) |
+| Display Manager / Login Screen | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) (`greetd`) |
+| File Manager | [Luciole](https://github.com/noctalia-dev/luciole) |
+| Terminal & Shell | Kitty + Zsh (Oh My Zsh + Spaceship) |
+| Audio / Power / Drives | PipeWire, UPower, Power Profiles Daemon, UDisks2 + `udiskie` |
+| Input Method (optional) | Fcitx5 + Unikey (Vietnamese) |
+| Rebuild Helper | `nh` (with automatic garbage collection) |
 
-- [x] **1. Test Niri inside GNOME.** Enable Niri, Alacritty, and Fuzzel, then launch `niri` from GNOME Terminal and verify that its window opens.
-- [x] **2. Prepare the local Git repository.** Test the rebuild from this folder, verify Git works, and initialize the repository. The first commit is deferred to step 5.
-- [x] **3. Keep Niri settings with the system config.** Set the terminal binding to Mod+Return, validate the KDL, and link the repository copy into Niri’s config path. Restart the nested window if it still uses the old binding.
-- [x] **4. Add Noctalia and wallpaper-based theming.** Test the Home Manager flake, start Noctalia in Niri, and verify that changing the wallpaper changes the palette.
-- [ ] **5. Back up to GitHub.** Review the tracked files and staged diff for secrets or machine details you prefer to keep private. Commit the working configuration, then push once a GitHub repository has been selected and the push is authorized. Verify the remote has the commit.
-
-## Repository layout
+## Repository Layout
 
 ```text
 nixos/
-├── README.md
-├── configuration.nix
-├── hardware-configuration.nix
+├── flake.nix                      # Flake inputs & mkHost helper
+├── flake.lock                     # Pinned input revisions (commit this)
+├── hosts/
+│   └── nixos/                     # Machine-specific config (forkers copy this folder)
+│       ├── default.nix            # Imports hardware-configuration.nix & modules/nixos
+│       ├── vars.nix               # All personal/machine variables & feature toggles
+│       └── hardware-configuration.nix
 ├── modules/
-│   ├── fcitx5.nix
-│   └── noctalia.nix
-└── niri/
+│   ├── nixos/                     # Reusable system-level modules
+│   │   ├── default.nix
+│   │   ├── core.nix               # Boot, network, bluetooth, audio, locale, nh, zram
+│   │   ├── fonts.nix              # Noto, Emoji, CJK fallback fonts
+│   │   ├── niri.nix               # Niri, Noctalia Greeter, PAM keyring unlock
+│   │   └── users.nix              # Normal user account
+│   └── home/                      # Reusable Home Manager modules
+│       ├── default.nix            # Imports modules + applies feature toggles
+│       ├── apps-core.nix          # Core WM companion apps (imv, mpv, zathura, ...)
+│       ├── apps-personal.nix      # Opinionated/personal apps (optional)
+│       ├── desktop.nix            # Cursor, udiskie, mimeApps, Qt, dconf, Luciole
+│       ├── fcitx5.nix             # Vietnamese IME (optional)
+│       ├── kitty.nix              # Kitty terminal
+│       ├── niri.nix               # Manages ~/.config/niri/config.kdl automatically
+│       ├── noctalia.nix           # Noctalia settings (polkit, idle, greeter auto-sync)
+│       ├── noctalia-bars/
+│       │   └── akirabar.nix       # Bar & panel preset
+│       └── zsh.nix                # Zsh, plugins, aliases
+└── niri/                          # Live-reloaded Niri KDL configuration
     ├── config.kdl
     ├── keybinds.kdl
+    ├── session.kdl
+    ├── layout.kdl
+    ├── input.kdl
     ├── window-rules.kdl
-    └── … other KDL sections
+    ├── layer-rules.kdl
+    ├── animations.kdl
+    ├── effects.kdl
+    └── outputs.kdl
 ```
 
-Keep `flake.nix`, `home.nix`, and the generated `flake.lock` in the Git backup. Keep private keys, tokens, passwords, and secret-bearing files outside the repository. Start with a private GitHub repository if you want to keep hardware identifiers and other machine details private too. Use this dedicated folder so Git only tracks files you choose for the NixOS setup.
+## Quick Start (Using or Forking This Config)
 
-## References
+1. **Clone the repository:**
 
-- [Niri getting started](https://niri-wm.github.io/niri/Getting-Started.html)
-- [NixOS configuration and rebuilds](https://nixos.org/manual/nixos/stable/#sec-changing-config)
-- [Noctalia on NixOS](https://docs.noctalia.dev/noctalia/getting-started/nixos/)
+   ```sh
+   git clone <your-repo-url> ~/.config/nixos
+   cd ~/.config/nixos
+   ```
 
-## Apply and restore the configuration
+2. **Create a host directory for your machine:**
 
-From this folder, run `sudo nixos-rebuild switch --flake "path:$PWD#nixos"` to build and activate the setup and make it the boot default. Use `test` in place of `switch` to try changes for the current boot. Keep `flake.lock` in Git so a fresh clone builds with the same input revisions.
+   ```sh
+   cp -r hosts/nixos hosts/myhost
+   cp /etc/nixos/hardware-configuration.nix hosts/myhost/hardware-configuration.nix
+   ```
 
-Edit Niri's KDL files in the repository's `niri/` directory. The `config.kdl` there loads the individual sections. Run `niri validate` after editing.
+3. **Edit `hosts/myhost/vars.nix`:**
 
-On a fresh checkout at `~/.config/nixos`, create the Niri entry point before signing into Niri. If you already have a file or symlink at the destination, move it to a backup first.
+   Change your `hostname`, `username`, `userDescription`, `flakeDir`, `timeZone`, `locale`, `extraLocale`, `keyboardLayout`, and feature toggles (`printing`, `fcitx5Unikey`, `personalApps`).
 
-```bash
-mkdir -p ~/.config/niri
-printf 'include "../nixos/niri/config.kdl"\n' > ~/.config/niri/config.kdl
-```
+   > Keep `stateVersion` matching the NixOS release you originally installed on that machine.
 
-The Noctalia theme settings live in `modules/noctalia.nix`. The wallpaper selection made in Noctalia is local state. On a new install, pick a wallpaper again.
+4. **Register your host in `flake.nix`:**
+
+   ```nix
+   nixosConfigurations = {
+     myhost = mkHost ./hosts/myhost;
+   };
+   ```
+
+5. **Stage new files and build/switch:**
+
+   Nix flakes only see Git-tracked files unless you pass `path:`.
+
+   ```sh
+   git add .
+   sudo nixos-rebuild switch --flake .#myhost
+   ```
+
+   *(If you do not want to stage files yet, use `sudo nixos-rebuild switch --flake "path:$PWD#myhost"`.)*
+
+6. **Reboot** into **Noctalia Greeter**. No manual `~/.config/niri/config.kdl` setup is needed — `modules/home/niri.nix` generates it automatically on switch.
+
+7. **Optional first sync:** Once logged into Niri, pick a wallpaper in Noctalia and run `noctalia msg greeter-sync` once so the login screen immediately matches your theme and wallpaper (future changes auto-sync).
+
+## What Is Safe to Change
+
+### Safe to customize freely
+- **`hosts/<host>/vars.nix`** — identity, timezone, locale, keyboard, cursor/icon names, and feature toggles (`features.printing`, `features.fcitx5Unikey`, `features.personalApps`).
+- **`modules/home/apps-personal.nix`** — add/remove personal apps, or disable the whole file with `features.personalApps = false` (default browser automatically falls back to Firefox).
+- **`modules/home/apps-core.nix`** — swap companion apps (image/video/PDF viewers, audio mixer, system monitor).
+- **`modules/home/fcitx5.nix`** — toggle off completely via `features.fcitx5Unikey = false` if you do not need Vietnamese input.
+- **`modules/home/noctalia-bars/akirabar.nix`** — bar layout, widgets, opacity, margins, font, and panel placement.
+- **`modules/home/noctalia.nix`** — idle timeouts, theme templates, and Noctalia plugins.
+- **`modules/home/kitty.nix`** & **`modules/home/zsh.nix`** — terminal settings, shell theme, and aliases.
+- **`niri/*.kdl`** — keybinds, gaps, rounded corners, animations, window rules, touchpad/mouse settings. Edits live-reload; verify with `niri validate`.
+
+### Be careful when changing
+- **`hosts/<host>/hardware-configuration.nix`** — machine-specific disk UUIDs, filesystems, and kernel modules. Always generate/copy this from your own machine.
+- **`stateVersion`** in `hosts/<host>/vars.nix` — do not bump casually on an existing install; it controls compatibility defaults for system and app data.
+- **`modules/nixos/niri.nix`** — do not enable another display manager (GDM, SDDM, LightDM) alongside `noctalia-greeter` / `greetd`.
+- **`modules/home/desktop.nix`** — **do not** add a Home Manager `gtk = { ... }` block or set `dconf` `color-scheme` here; Noctalia manages GTK CSS and dark/light mode directly, and HM files would conflict or override it.
+- **`modules/home/niri.nix`** — `monitor.kdl` (`nwg-displays`) and `noctalia.kdl` (Noctalia palette) are intentionally kept as writable `optional=true` includes so tools can update them without rebuilds.
+
+### Keep out of public Git repos
+- Passwords, SSH/GPG private keys, API tokens, and `.impeccable/` scratch files (ignored via `.gitignore`).
+- If you want to hide hardware UUIDs from `hardware-configuration.nix`, keep your fork private.
+
+## Daily Commands
+
+| Command | Description |
+| --- | --- |
+| `switch` | Runs `nh os switch` (builds, activates, sets boot default) |
+| `test` | Runs `nh os test` (activates for current boot only) |
+| `update` | Runs `nix flake update` on `flakeDir` |
+| `niri validate` | Checks Niri KDL syntax and config validity |
+| `noctalia msg greeter-sync` | Manually pushes wallpaper & palette to Noctalia Greeter |
+
+> **Note:** `nh os switch` uses Git's flake view, so run `git add .` after creating new `.nix` files.
+
+## Keybindings (Niri)
+
+| Keys | Action |
+| --- | --- |
+| `Mod+T` | Open terminal (`kitty`) |
+| `Mod+A` | Toggle app launcher |
+| `Mod+S` | Toggle control center |
+| `Mod+V` | Toggle clipboard history |
+| `Mod+L` | Lock screen |
+| `Mod+Tab` | Toggle workspace overview |
+| `Mod+Q` | Close focused window |
+| `Mod+W` / `Mod+Shift+W` | Toggle floating / switch focus floating ↔ tiling |
+| `Mod+F` / `Mod+M` / `Mod+Shift+F` | Maximize column / maximize to edges / fullscreen |
+| `Mod+Shift+S` / `Print` / `Alt+Print` | Screenshot region / screen / window |
+| `Mod+Shift+A` | Annotate screenshot |
+| `Mod+Shift+C` | Color picker |
+| `Mod+Shift+N` | Toggle night light |
+| `XF86Audio*` / `XF86MonBrightness*` | Volume, mic mute, media, brightness (Noctalia OSD) |
+
+See [niri/keybinds.kdl](niri/keybinds.kdl) for the full list.

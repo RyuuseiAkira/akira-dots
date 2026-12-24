@@ -83,7 +83,7 @@
     bluetooth = {
       hide_when_adapter_off = false;
       show_label = true;
-      peek = true;
+      peek = false;
       peek_delay_ms = 100;
     };
 
