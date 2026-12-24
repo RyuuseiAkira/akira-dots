@@ -12,6 +12,7 @@
       test = "nh os test";
       switch = "nh os switch";
       update = ''nix flake update --flake "path:${hostVars.flakeDir}"'';
+      gc = "nh clean all --keep-since 4d --keep 3";
     };
 
     history = {

@@ -112,6 +112,7 @@ akira-dots/
 | `switch` | `nh os switch` *(build, activate, set boot default)* |
 | `test` | `nh os test` *(activate for current boot only)* |
 | `update` | `nix flake update` on `flakeDir` |
+| `gc` | `nh clean all` *(garbage-collect old generations)* |
 | `niri validate` | Validate Niri KDL syntax |
 | `noctalia msg greeter-sync` | Push wallpaper & palette to Noctalia Greeter |
 
