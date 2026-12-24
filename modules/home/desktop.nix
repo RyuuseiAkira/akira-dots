@@ -78,14 +78,4 @@ in
       package = pkgs.qt6Packages.qt6ct;
     };
   };
-
-  programs.luciole = {
-    enable = true;
-    settings = {
-      browser = {
-        view_mode = "grid";
-        show_hidden = false;
-      };
-    };
-  };
 }

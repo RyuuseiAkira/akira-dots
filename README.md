@@ -34,17 +34,20 @@ nixos/
 │   │   ├── niri.nix               # Niri, Noctalia Greeter, PAM keyring unlock
 │   │   └── users.nix              # Normal user account
 │   └── home/                      # Reusable Home Manager modules
-│       ├── default.nix            # Imports modules + applies feature toggles
-│       ├── apps-core.nix          # Core WM companion apps (imv, mpv, zathura, ...)
-│       ├── apps-personal.nix      # Opinionated/personal apps (optional)
-│       ├── desktop.nix            # Cursor, udiskie, mimeApps, Qt, dconf, Luciole
-│       ├── fcitx5.nix             # Vietnamese IME (optional)
-│       ├── kitty.nix              # Kitty terminal
+│       ├── default.nix            # Imports desktop, niri, noctalia & apps
+│       ├── desktop.nix            # Cursor, udiskie, mimeApps, Qt, dconf
 │       ├── niri.nix               # Manages ~/.config/niri/config.kdl automatically
 │       ├── noctalia.nix           # Noctalia settings (polkit, idle, greeter auto-sync)
 │       ├── noctalia-bars/
 │       │   └── akirabar.nix       # Bar & panel preset
-│       └── zsh.nix                # Zsh, plugins, aliases
+│       └── apps/                  # App & program modules
+│           ├── default.nix        # Imports core/programs + applies feature toggles
+│           ├── core.nix           # Core WM companion apps (imv, mpv, zathura, ...)
+│           ├── personal.nix       # Opinionated/personal apps (optional)
+│           ├── fcitx5.nix         # Vietnamese IME (optional)
+│           ├── kitty.nix          # Kitty terminal
+│           ├── luciole.nix        # Luciole file manager
+│           └── zsh.nix            # Zsh, plugins, aliases
 └── niri/                          # Live-reloaded Niri KDL configuration
     ├── config.kdl
     ├── keybinds.kdl
@@ -107,12 +110,12 @@ nixos/
 
 ### Safe to customize freely
 - **`hosts/<host>/vars.nix`** — identity, timezone, locale, keyboard, cursor/icon names, and feature toggles (`features.printing`, `features.fcitx5Unikey`, `features.personalApps`).
-- **`modules/home/apps-personal.nix`** — add/remove personal apps, or disable the whole file with `features.personalApps = false` (default browser automatically falls back to Firefox).
-- **`modules/home/apps-core.nix`** — swap companion apps (image/video/PDF viewers, audio mixer, system monitor).
-- **`modules/home/fcitx5.nix`** — toggle off completely via `features.fcitx5Unikey = false` if you do not need Vietnamese input.
+- **`modules/home/apps/personal.nix`** — add/remove personal apps, or disable the whole file with `features.personalApps = false` (default browser automatically falls back to Firefox).
+- **`modules/home/apps/core.nix`** — swap companion apps (image/video/PDF viewers, audio mixer, system monitor).
+- **`modules/home/apps/fcitx5.nix`** — toggle off completely via `features.fcitx5Unikey = false` if you do not need Vietnamese input.
 - **`modules/home/noctalia-bars/akirabar.nix`** — bar layout, widgets, opacity, margins, font, and panel placement.
 - **`modules/home/noctalia.nix`** — idle timeouts, theme templates, and Noctalia plugins.
-- **`modules/home/kitty.nix`** & **`modules/home/zsh.nix`** — terminal settings, shell theme, and aliases.
+- **`modules/home/apps/kitty.nix`**, **`modules/home/apps/luciole.nix`**, & **`modules/home/apps/zsh.nix`** — terminal, file manager, shell theme, and aliases.
 - **`niri/*.kdl`** — keybinds, gaps, rounded corners, animations, window rules, touchpad/mouse settings. Edits live-reload; verify with `niri validate`.
 
 ### Be careful when changing
@@ -147,6 +150,7 @@ nixos/
 | `Mod+S` | Toggle control center |
 | `Mod+V` | Toggle clipboard history |
 | `Mod+L` | Lock screen |
+| `Mod+BackSpace` | Toggle power menu (lock, logout, suspend, reboot, shutdown) |
 | `Mod+Tab` | Toggle workspace overview |
 | `Mod+Q` | Close focused window |
 | `Mod+W` / `Mod+Shift+W` | Toggle floating / switch focus floating ↔ tiling |
