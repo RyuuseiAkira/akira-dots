@@ -8,13 +8,19 @@
   # Networking & hardware
   networking.hostName = hostVars.hostname;
   networking.networkmanager.enable = true;
-  hardware.bluetooth.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    settings.General.Experimental = true;
+  };
   hardware.graphics.enable = true;
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
   services.udisks2.enable = true;
   services.gvfs.enable = true;
   services.libinput.enable = true;
+  services.btrfs.autoScrub.enable = true;
+  services.fstrim.enable = true;
+  services.fwupd.enable = true;
   zramSwap.enable = true;
 
   # Locale & time
@@ -68,10 +74,13 @@
 
   # Nix settings
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    auto-optimise-store = true;
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
 
   system.stateVersion = hostVars.stateVersion;
 }

@@ -3,6 +3,8 @@ rec {
   hostname = "nixos";
   username = "akira";
   userDescription = "akira";
+  gitName = "RyuuseiAkira";
+  gitEmail = "96759633+RyuuseiAkira@users.noreply.github.com";
   stateVersion = "26.05";
 
   # Where this flake repo lives on disk (used by nh, shell aliases, and Niri live include)

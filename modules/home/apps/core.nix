@@ -10,5 +10,9 @@
     nwg-displays
     btop
     fastfetch
+    ripgrep
+    fd
+    eza
+    bat
   ];
 }

@@ -39,6 +39,12 @@ in
 
   fonts.fontconfig.enable = true;
 
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+    setSessionVariables = true;
+  };
+
   # Do not set color-scheme here so Noctalia's dark/light toggle persists
   dconf.settings."org/gnome/desktop/interface" = {
     gtk-theme = "adw-gtk3-dark";

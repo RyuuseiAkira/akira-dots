@@ -31,4 +31,7 @@
     enable = true;
     useNautilus = false;
   };
+
+  # Native Wayland for Electron/Chromium apps (crisp fractional scaling)
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 }

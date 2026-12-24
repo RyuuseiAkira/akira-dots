@@ -3,6 +3,7 @@
 {
   imports = [
     ./core.nix
+    ./git.nix
     ./kitty.nix
     ./luciole.nix
     ./zsh.nix

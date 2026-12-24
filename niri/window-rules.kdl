@@ -38,6 +38,15 @@ window-rule {
   default-window-height { fixed 920; }
 }
 
+// Float utility and dialog windows.
+window-rule {
+  match app-id=r#"^com\.saivert\.pwvucontrol$"#
+  match app-id=r#"^nwg-displays$"#
+  match app-id=r#"^imv$"#
+  match app-id=r#"^xdg-desktop-portal-gtk$"#
+  open-floating true
+}
+
 // Example: block out two password managers from screen capture.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {

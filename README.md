@@ -60,9 +60,10 @@ akira-dots/
 │       ├── noctalia-bars/
 │       │   └── akirabar.nix   # bar preset
 │       └── apps/
-│           ├── core.nix       # imv, mpv, zathura, btop...
+│           ├── core.nix       # imv, mpv, zathura, cli tools
 │           ├── personal.nix   # optional user apps
 │           ├── fcitx5.nix     # optional vietnamese IME
+│           ├── git.nix        # git, delta, direnv
 │           ├── kitty.nix      # terminal
 │           ├── luciole.nix    # file manager
 │           └── zsh.nix        # shell & aliases
