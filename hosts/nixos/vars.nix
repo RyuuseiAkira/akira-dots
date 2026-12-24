@@ -24,6 +24,6 @@ rec {
   features = {
     printing = true;       # CUPS printing support
     fcitx5Unikey = true;   # Vietnamese input method (Fcitx5 + Unikey)
-    personalApps = true;   # Discord, VSCodium, Chrome, Codex, Antigravity CLI
+    personalApps = true;   # My personal installed apps
   };
 }
