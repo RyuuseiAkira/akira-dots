@@ -4,7 +4,7 @@
   programs.kitty = {
     enable = true;
     extraConfig = ''
-      include ${config.xdg.configHome}/kitty/themes/noctalia.conf
+      globinclude ${config.xdg.configHome}/kitty/themes/noctalia.conf
     '';
     settings = {
       cursor_shape = "beam";

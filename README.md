@@ -72,6 +72,8 @@ akira-dots/
 
 ## Quick Start
 
+### Existing NixOS Install
+
 1. **Clone the repo**
    ```sh
    git clone https://github.com/RyuuseiAkira/akira-dots.git ~/.config/nixos
@@ -85,7 +87,7 @@ akira-dots/
    ```
 
 3. **Configure [`hosts/myhost/vars.nix`](hosts/nixos/vars.nix)**
-   Update `hostname`, `username`, `flakeDir`, `timeZone`, `locale`, `keyboardLayout`, and feature toggles (`printing`, `fcitx5Unikey`, `personalApps`).
+   Update `hostname`, `username`, `gitName`, `gitEmail`, `flakeDir`, `timeZone`, `locale`, `keyboardLayout`, and feature toggles (`printing`, `fcitx5Unikey`, `personalApps`).
 
 4. **Register your host in [`flake.nix`](flake.nix)**
    ```nix
@@ -100,6 +102,43 @@ akira-dots/
    sudo nixos-rebuild switch --flake .#myhost
    ```
    Reboot into **Noctalia Greeter**. Once logged in, pick a wallpaper and optionally run `noctalia msg greeter-sync` for an immediate login-screen theme sync.
+
+### Fresh Install (Minimal ISO)
+
+> Assumes a **UEFI** system (`systemd-boot` in `modules/nixos/core.nix`), active internet, and your root and EFI partitions already formatted and mounted at `/mnt` and `/mnt/boot`.
+
+1. **Generate hardware config**
+   ```sh
+   sudo nixos-generate-config --root /mnt
+   ```
+
+2. **Clone directly into the target user's `flakeDir`**
+   ```sh
+   sudo mkdir -p /mnt/home/<user>/.config
+   sudo nix-shell -p git --run 'git clone https://github.com/RyuuseiAkira/akira-dots.git /mnt/home/<user>/.config/nixos'
+   ```
+
+3. **Create your host config**
+   ```sh
+   cd /mnt/home/<user>/.config/nixos
+   sudo cp -r hosts/nixos hosts/<myhost>
+   sudo cp /mnt/etc/nixos/hardware-configuration.nix hosts/<myhost>/hardware-configuration.nix
+   ```
+   Edit `hosts/<myhost>/vars.nix` (`hostname`, `username`, `gitName`, `gitEmail`, `flakeDir`, `timeZone`, `locale`, `keyboardLayout`, `features`) and add `<myhost> = mkHost ./hosts/<myhost>;` to `flake.nix`.
+
+4. **Stage files and install**
+   ```sh
+   sudo nix-shell -p git --run 'git add .'
+   sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-install --flake /mnt/home/<user>/.config/nixos#<myhost>
+   ```
+
+5. **Set your user password, fix ownership & reboot**
+   `nixos-install` only prompts for the `root` password, so set your user password before rebooting:
+   ```sh
+   sudo nixos-enter --root /mnt -c 'passwd <user> && chown -R <user>:users /home/<user>'
+   reboot
+   ```
+   After logging in via **Noctalia Greeter**, pick a wallpaper and optionally run `noctalia msg greeter-sync` for an immediate login-screen theme sync.
 
 > [!NOTE]
 > - Keep `stateVersion` in `vars.nix` matched to the NixOS release you originally installed.
