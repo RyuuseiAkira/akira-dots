@@ -182,20 +182,21 @@ mount -o compress=zstd,noatime,subvol=nix /dev/<root-part> /mnt/nix
 mount -o fmask=0077,dmask=0077 /dev/<efi-part> /mnt/boot
 ```
 
+> [!TIP]
+> `nixos-generate-config` keeps `subvol=` but drops `compress=zstd` and `noatime`. To keep them after reboot without editing the generated `hardware-configuration.nix`, add these lines to `hosts/<host>/default.nix`:
+> ```nix
+> fileSystems."/".options = [ "compress=zstd" ];
+> fileSystems."/home".options = [ "compress=zstd" ];
+> fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
+> ```
+
 *`modules/nixos/core.nix` uses `systemd-boot` (UEFI only) and automatically enables `services.btrfs.autoScrub` when a Btrfs filesystem is detected.*
 
 #### 3. Generate hardware config & clone the flake
 
-Generate the hardware config and enter a shell with `git`:
-
 ```sh
 nixos-generate-config --root /mnt
-nix-shell -p git
-```
 
-Inside that shell, clone the repo and scaffold your host:
-
-```sh
 mkdir -p /mnt/home/<user>/.config
 git clone https://github.com/RyuuseiAkira/akira-dots.git /mnt/home/<user>/.config/nixos
 cd /mnt/home/<user>/.config/nixos
@@ -204,7 +205,7 @@ cp -r hosts/nixos hosts/<host>
 cp /mnt/etc/nixos/hardware-configuration.nix hosts/<host>/hardware-configuration.nix
 ```
 
-*(Note: `<user>` must match `username` in `hosts/<host>/vars.nix`, and `<host>` should match `hostname` and `flake.nix`. `nano` is preinstalled on the Minimal ISO; run `nix-shell -p git vim` if you prefer `vim`.)*
+*(Note: `<user>` must match `username` in `hosts/<host>/vars.nix`, and `<host>` should match `hostname` and `flake.nix`. `git` and `nano` are preinstalled on recent Minimal ISOs — run `nix-shell -p git` on older ISOs without `git`, or `nix-shell -p vim` if you prefer `vim`.)*
 
 #### 4. Configure your host
 
