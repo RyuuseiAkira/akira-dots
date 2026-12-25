@@ -9,7 +9,7 @@ Modular **NixOS + Home Manager** flake for **Niri** and the **Noctalia** ecosyst
 ![Shell](https://img.shields.io/badge/Shell-Noctalia-84d6c2?style=flat-square)
 ![Home Manager](https://img.shields.io/badge/Home%20Manager-flake-5277C3?style=flat-square)
 
-[Previews](#previews) · [Stack](#stack) · [Layout](#layout) · [Quick Start](#quick-start) · [Commands](#commands) · [Keybindings](#keybindings)
+[Previews](#previews) · [Stack](#stack) · [Layout](#layout) · [Installation](#installation) · [Commands](#commands) · [Keybindings](#keybindings)
 
 </div>
 
@@ -70,80 +70,212 @@ akira-dots/
 └── niri/                      # live-reloaded KDL configs
 ```
 
-## Quick Start
+## Installation
 
-### Existing NixOS Install
+This flake targets **UEFI systems (`systemd-boot`)**. Choose the guide that matches your starting point, then follow [Host Configuration](#host-configuration) and [First Boot & Post-Install](#first-boot--post-install).
 
-1. **Clone the repo**
-   ```sh
-   git clone https://github.com/RyuuseiAkira/akira-dots.git ~/.config/nixos
-   cd ~/.config/nixos
-   ```
+### Option A — Existing NixOS
 
-2. **Create your host directory**
-   ```sh
-   cp -r hosts/nixos hosts/myhost
-   cp /etc/nixos/hardware-configuration.nix hosts/myhost/hardware-configuration.nix
-   ```
+#### 1. Clone the repository
 
-3. **Configure [`hosts/myhost/vars.nix`](hosts/nixos/vars.nix)**
-   Update `hostname`, `username`, `gitName`, `gitEmail`, `flakeDir`, `timeZone`, `locale`, `keyboardLayout`, and feature toggles (`printing`, `fcitx5Unikey`, `personalApps`).
+> If `git` is not installed yet, run `nix-shell -p git` first.
 
-4. **Register your host in [`flake.nix`](flake.nix)**
-   ```nix
-   nixosConfigurations = {
-     myhost = mkHost ./hosts/myhost;
-   };
-   ```
+```sh
+git clone https://github.com/RyuuseiAkira/akira-dots.git ~/.config/nixos
+cd ~/.config/nixos
+```
 
-5. **Build, switch & reboot**
-   ```sh
-   git add .
-   sudo nixos-rebuild switch --flake .#myhost
-   ```
-   Reboot into **Noctalia Greeter**. Once logged in, pick a wallpaper and optionally run `noctalia msg greeter-sync` for an immediate login-screen theme sync.
+#### 2. Create your host directory
 
-### Fresh Install (Minimal ISO)
+```sh
+cp -r hosts/nixos hosts/<host>
+cp /etc/nixos/hardware-configuration.nix hosts/<host>/hardware-configuration.nix
+```
 
-> Assumes a **UEFI** system (`systemd-boot` in `modules/nixos/core.nix`), active internet, and your root and EFI partitions already formatted and mounted at `/mnt` and `/mnt/boot`.
+If `/etc/nixos/hardware-configuration.nix` does not exist, generate one directly:
 
-1. **Generate hardware config**
-   ```sh
-   sudo nixos-generate-config --root /mnt
-   ```
+```sh
+nixos-generate-config --show-hardware-config > hosts/<host>/hardware-configuration.nix
+```
 
-2. **Clone directly into the target user's `flakeDir`**
-   ```sh
-   sudo mkdir -p /mnt/home/<user>/.config
-   sudo nix-shell -p git --run 'git clone https://github.com/RyuuseiAkira/akira-dots.git /mnt/home/<user>/.config/nixos'
-   ```
+#### 3. Configure your host
 
-3. **Create your host config**
-   ```sh
-   cd /mnt/home/<user>/.config/nixos
-   sudo cp -r hosts/nixos hosts/<myhost>
-   sudo cp /mnt/etc/nixos/hardware-configuration.nix hosts/<myhost>/hardware-configuration.nix
-   ```
-   Edit `hosts/<myhost>/vars.nix` (`hostname`, `username`, `gitName`, `gitEmail`, `flakeDir`, `timeZone`, `locale`, `keyboardLayout`, `features`) and add `<myhost> = mkHost ./hosts/<myhost>;` to `flake.nix`.
+Follow [Host Configuration](#host-configuration) below to edit `hosts/<host>/vars.nix` and register `<host>` in [`flake.nix`](flake.nix).
 
-4. **Stage files and install**
-   ```sh
-   sudo nix-shell -p git --run 'git add .'
-   sudo NIX_CONFIG="experimental-features = nix-command flakes" nixos-install --flake /mnt/home/<user>/.config/nixos#<myhost>
-   ```
+> [!IMPORTANT]
+> Keep `username` matched to your existing Linux user and `stateVersion` matched to `system.stateVersion` in your current `/etc/nixos/configuration.nix`.
 
-5. **Set your user password, fix ownership & reboot**
-   `nixos-install` only prompts for the `root` password, so set your user password before rebooting:
-   ```sh
-   sudo nixos-enter --root /mnt -c 'passwd <user> && chown -R <user>:users /home/<user>'
-   reboot
-   ```
-   After logging in via **Noctalia Greeter**, pick a wallpaper and optionally run `noctalia msg greeter-sync` for an immediate login-screen theme sync.
+#### 4. Stage, build the boot entry & reboot
+
+```sh
+git add .
+sudo nixos-rebuild boot --flake .#<host>
+reboot
+```
+
+Using `boot` + `reboot` instead of `switch` avoids killing your current desktop session when transitioning display managers to **Noctalia Greeter** (`greetd`). `nixos-rebuild --flake` enables `nix-command` and `flakes` automatically.
+
+---
+
+### Option B — Fresh Install (Minimal ISO)
+
+#### 1. Connect to the internet & enter a root shell
+
+Ethernet connects automatically. For Wi-Fi, run `nmtui` to connect.
+
+Then switch to a root shell (avoids `sudo` environment stripping, root-owned file edit errors, and Git dubious-ownership warnings):
+
+```sh
+sudo -i
+```
+
+#### 2. Partition, format & mount your disk (UEFI)
+
+> [!WARNING]
+> Creating a new partition table **erases all data** on `<disk>`. Check your disk name first with `lsblk` — NVMe partitions are named like `/dev/nvme0n1p1` / `p2`, while SATA/virtio disks are named like `/dev/sda1` / `2`.
+
+Create a **GPT** partition table using `cfdisk`, `parted`, or `gdisk` with the layout below (`zramSwap` is enabled in `modules/nixos/core.nix`, so a swap partition is optional — recommended if you want hibernation or extra swap):
+
+| Partition | Mount | Filesystem | Label | Flag / Type | Recommended Size |
+| --- | --- | --- | --- | --- | --- |
+| `<efi-part>` | `/mnt/boot` | `FAT32` | `BOOT` | `esp` / `EFI System` | `1 GiB` *(512 MiB min)* |
+| `<swap-part>` *(optional)* | *(swap)* | `swap` | `swap` | `Linux swap` | `= RAM` *(hibernation)* or `4–8 GiB` |
+| `<root-part>` | `/mnt` | `ext4` or `Btrfs` | `nixos` | Linux filesystem | Remainder of disk |
+
+Format the EFI partition (and swap, if created):
+
+```sh
+mkfs.fat -F 32 -n BOOT /dev/<efi-part>
+
+# Optional swap (run before nixos-generate-config so it is added to swapDevices)
+mkswap -L swap /dev/<swap-part>
+swapon /dev/<swap-part>
+```
+
+Then format and mount your root partition using either **ext4** or **Btrfs**:
+
+**Option 1 — `ext4` (simplest):**
+
+```sh
+mkfs.ext4 -L nixos /dev/<root-part>
+
+mount /dev/<root-part> /mnt
+mkdir -p /mnt/boot
+mount -o fmask=0077,dmask=0077 /dev/<efi-part> /mnt/boot
+```
+
+**Option 2 — `Btrfs` (subvolumes + zstd compression):**
+
+```sh
+mkfs.btrfs -L nixos /dev/<root-part>
+mount /dev/<root-part> /mnt
+
+btrfs subvolume create /mnt/root
+btrfs subvolume create /mnt/home
+btrfs subvolume create /mnt/nix
+umount /mnt
+
+mount -o compress=zstd,subvol=root /dev/<root-part> /mnt
+mkdir -p /mnt/{home,nix,boot}
+mount -o compress=zstd,subvol=home /dev/<root-part> /mnt/home
+mount -o compress=zstd,noatime,subvol=nix /dev/<root-part> /mnt/nix
+mount -o fmask=0077,dmask=0077 /dev/<efi-part> /mnt/boot
+```
+
+*`modules/nixos/core.nix` uses `systemd-boot` (UEFI only) and automatically enables `services.btrfs.autoScrub` when a Btrfs filesystem is detected.*
+
+#### 3. Generate hardware config & clone the flake
+
+Generate the hardware config and enter a shell with `git`:
+
+```sh
+nixos-generate-config --root /mnt
+nix-shell -p git
+```
+
+Inside that shell, clone the repo and scaffold your host:
+
+```sh
+mkdir -p /mnt/home/<user>/.config
+git clone https://github.com/RyuuseiAkira/akira-dots.git /mnt/home/<user>/.config/nixos
+cd /mnt/home/<user>/.config/nixos
+
+cp -r hosts/nixos hosts/<host>
+cp /mnt/etc/nixos/hardware-configuration.nix hosts/<host>/hardware-configuration.nix
+```
+
+*(Note: `<user>` must match `username` in `hosts/<host>/vars.nix`, and `<host>` should match `hostname` and `flake.nix`. `nano` is preinstalled on the Minimal ISO; run `nix-shell -p git vim` if you prefer `vim`.)*
+
+#### 4. Configure your host
+
+Follow [Host Configuration](#host-configuration) below to edit `hosts/<host>/vars.nix` and register `<host>` in `flake.nix`.
+
+#### 5. Stage files & install NixOS
+
+```sh
+git add .
+nixos-install --flake /mnt/home/<user>/.config/nixos#<host>
+```
+
+`nixos-install --flake` enables flakes automatically and prompts you to set the **`root`** password when finished.
+
+#### 6. Fix home ownership, set your user password & reboot
+
+```sh
+nixos-enter --root /mnt -c 'chown -R <user>:users /home/<user>'
+nixos-enter --root /mnt -c 'passwd <user>'
+reboot
+```
+
+- **`chown` first** ensures `/home/<user>` is owned by `<user>` (so `home-manager-<user>.service` succeeds on first boot), even if you need to retry `passwd`.
+- **`passwd <user>`** is required because `nixos-install` only prompts for the `root` password — you need a user password to log in via Noctalia Greeter.
+
+---
+
+### Host Configuration
+
+#### 1. Edit `hosts/<host>/vars.nix`
+
+Reference: [`hosts/nixos/vars.nix`](hosts/nixos/vars.nix)
+
+| Field | Description |
+| --- | --- |
+| `hostname` | Machine hostname (should match `<host>` in `flake.nix`) |
+| `username` / `userDescription` | Linux account name and display name |
+| `gitName` / `gitEmail` | Identity used by Git |
+| `stateVersion` | Release version — match `/etc/nixos/configuration.nix` on an existing install; keep the current release (e.g. `"26.05"`) on a fresh install |
+| `flakeDir` | Defaults automatically to `"/home/${username}/.config/nixos"` via `rec`; only change if you cloned elsewhere |
+| `timeZone` | IANA time zone (e.g. `"Asia/Ho_Chi_Minh"`, `"UTC"`) |
+| `locale` / `extraLocale` | System locale and regional formatting — **note:** `extraLocale` defaults to `"vi_VN"`, so change it to match `locale` if you don't want Vietnamese formatting |
+| `keyboardLayout` / `keyboardVariant` | XKB layout shared by TTY/XKB, Niri, and Noctalia Greeter |
+| `features` | Feature toggles: `printing` (CUPS), `fcitx5Unikey` (Vietnamese IME), `personalApps` (Discord, VSCodium, Chrome, Codex, Antigravity CLI; falls back to Firefox when `false`) |
+
+#### 2. Register your host in [`flake.nix`](flake.nix)
+
+Add `<host> = mkHost ./hosts/<host>;` inside `nixosConfigurations`:
+
+```nix
+nixosConfigurations = {
+  nixos = mkHost ./hosts/nixos;
+  <host> = mkHost ./hosts/<host>;
+};
+```
 
 > [!NOTE]
-> - Keep `stateVersion` in `vars.nix` matched to the NixOS release you originally installed.
-> - `modules/home/niri.nix` generates `~/.config/niri/config.kdl` automatically — no manual Niri bootstrap needed.
-> - GTK theming is handled by Noctalia's templates, not Home Manager's `gtk` module.
+> `flake.nix` uses `home-manager.backupFileExtension = "backup"`, so conflicting dotfiles during first activation are safely backed up instead of failing the switch.
+
+---
+
+### First Boot & Post-Install
+
+1. **Log in** via **Noctalia Greeter** — the `niri` session is preselected.
+2. **Pick a wallpaper** in Noctalia — this triggers Noctalia's templates to theme GTK, Qt, Kitty, Niri, Luciole, and more. *(GTK theming is intentionally handled by Noctalia, not Home Manager.)*
+3. **Sync the login screen** *(optional)* — run `noctalia msg greeter-sync` for an immediate wallpaper and palette sync *(auto-sync is already enabled)*.
+4. **Configure monitors** *(multi-display / fractional scaling)* — run `nwg-displays`. It writes `~/.config/niri/monitor.kdl`, which is automatically included by `~/.config/niri/config.kdl`.
+5. **Apply future changes** — stage any new `.nix` files with `git add .` and run `switch` (alias for `nh os switch`).
+
+> [!TIP]
+> `modules/home/niri.nix` generates `~/.config/niri/config.kdl` automatically, so no manual Niri bootstrap is needed.
 
 ## Commands
 

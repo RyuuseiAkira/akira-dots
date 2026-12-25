@@ -1,4 +1,4 @@
-{ hostVars, ... }:
+{ config, lib, hostVars, ... }:
 
 {
   # Bootloader
@@ -18,7 +18,8 @@
   services.udisks2.enable = true;
   services.gvfs.enable = true;
   services.libinput.enable = true;
-  services.btrfs.autoScrub.enable = true;
+  services.btrfs.autoScrub.enable =
+    lib.mkDefault (lib.any (fs: fs.fsType == "btrfs") (lib.attrValues config.fileSystems));
   services.fstrim.enable = true;
   services.fwupd.enable = true;
   zramSwap.enable = true;

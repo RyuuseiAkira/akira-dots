@@ -1,10 +1,10 @@
-{ config, ... }:
+{ ... }:
 
 {
   programs.kitty = {
     enable = true;
     extraConfig = ''
-      globinclude ${config.xdg.configHome}/kitty/themes/noctalia.conf
+      globinclude themes/noctalia.conf
     '';
     settings = {
       cursor_shape = "beam";
