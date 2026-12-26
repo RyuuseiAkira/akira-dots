@@ -1,10 +1,6 @@
 { config, lib, hostVars, ... }:
 
 {
-  # Bootloader
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   # Networking & hardware
   networking.hostName = hostVars.hostname;
   networking.networkmanager.enable = true;

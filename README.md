@@ -31,6 +31,7 @@ Modular **NixOS + Home Manager** flake for **Niri** and the **Noctalia** ecosyst
 | **Compositor** | [Niri](https://github.com/YaLTeR/niri) + `xwayland-satellite` |
 | **Desktop Shell** | [Noctalia](https://github.com/noctalia-dev/noctalia) *(bar, launcher, polkit, lock, idle, clipboard, OSD)* |
 | **Display Manager** | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) (`greetd`) |
+| **Bootloader** | [Limine](https://limine-bootloader.org/) *(auto-detects Windows)* |
 | **File Manager** | [Luciole](https://github.com/noctalia-dev/luciole) |
 | **Terminal & Shell** | Kitty + Zsh *(Oh My Zsh + Spaceship)* |
 | **Audio & Hardware** | PipeWire, UPower, Power Profiles Daemon, UDisks2 + `udiskie` |
@@ -49,6 +50,7 @@ akira-dots/
 │   └── hardware-configuration.nix
 ├── modules/
 │   ├── nixos/                 # system modules
+│   │   ├── bootloader.nix     # limine + windows detect
 │   │   ├── core.nix           # base, audio, network, nh, zram
 │   │   ├── fonts.nix          # noto, emoji, cjk
 │   │   ├── niri.nix           # niri, greeter, keyring
@@ -72,7 +74,7 @@ akira-dots/
 
 ## Installation
 
-This flake targets **UEFI systems (`systemd-boot`)**. Choose the guide that matches your starting point, then follow [Host Configuration](#host-configuration) and [First Boot & Post-Install](#first-boot--post-install).
+This flake targets **UEFI systems (`Limine`)**. Choose the guide that matches your starting point, then follow [Host Configuration](#host-configuration) and [First Boot & Post-Install](#first-boot--post-install).
 
 ### Option A — Existing NixOS
 
@@ -190,7 +192,7 @@ mount -o fmask=0077,dmask=0077 /dev/<efi-part> /mnt/boot
 > fileSystems."/nix".options = [ "compress=zstd" "noatime" ];
 > ```
 
-*`modules/nixos/core.nix` uses `systemd-boot` (UEFI only) and automatically enables `services.btrfs.autoScrub` when a Btrfs filesystem is detected.*
+*`modules/nixos/bootloader.nix` uses **Limine** (UEFI, with automatic Windows detection across ESPs) and `modules/nixos/core.nix` automatically enables `services.btrfs.autoScrub` when a Btrfs filesystem is detected.*
 
 #### 3. Generate hardware config & clone the flake
 
