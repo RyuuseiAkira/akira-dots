@@ -10,7 +10,7 @@
       cursor_shape = "beam";
       cursor_trail = 1;
       confirm_os_window_close = 0;
-      window_padding_width = 5;
+      window_padding_width = 12;
     };
   };
 }
