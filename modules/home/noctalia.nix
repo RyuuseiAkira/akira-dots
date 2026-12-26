@@ -65,6 +65,7 @@ in
         community_ids = [
           "vscode"
           "fcitx5"
+          "fzf"
         ];
       };
     };

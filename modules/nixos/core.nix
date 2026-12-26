@@ -56,7 +56,11 @@
 
   # Base programs
   programs.git.enable = true;
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+    promptInit = "";
+  };
   programs.firefox.enable = true;
 
   # nh CLI helper & automatic garbage collection
