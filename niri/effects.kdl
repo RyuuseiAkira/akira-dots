@@ -1,16 +1,14 @@
-// Global
+// Flat look: opaque windows, and no blur even for apps that ask for it.
 window-rule {
-  opacity 0.85
   draw-border-with-background false
-  background-effect {
-    blur true
-    xray false
+
+  // Set here because Noctalia's generated colors make inactive borders the same
+  // color as the wallpaper. Translucent grey shows on light and dark.
+  border {
+    inactive-color "#80868880"
   }
 }
 
 blur {
-  passes 4         // more passes = stronger blur (default: 3)
-  offset 3         // sample distance per pass    (default: 3.0)
-  noise 0          // grain overlay               (default: 0.02)
-  saturation 1.5   // color saturation boost      (default: 1.5)
+  off
 }

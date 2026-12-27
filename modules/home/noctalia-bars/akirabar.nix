@@ -1,3 +1,6 @@
+let
+  font = "Be Vietnam Pro";
+in
 {
   bar.default = {
     position = "bottom";
@@ -6,25 +9,26 @@
 
     thickness = 34;
     margin_edge = 8;
-    margin_ends = "20%";
+    margin_ends = "14%";
     concave_edge_corners = false;
-    radius = 12;
+    radius = 0;
     padding = 14;
-    widget_spacing = 10;
-    scale = 0.9;
+    widget_spacing = 22;
+    scale = 1.0;
 
-    background_opacity = 0.80;
-    compositor_blur = true;
+    background_opacity = 1.0;
+    compositor_blur = false;
     border_width = 0.0;
     shadow = false;
     contact_shadow = false;
 
-    font_family = "JetBrainsMono Nerd Font Propo";
-    font_weight = 600;
+    font_family = font;
+    font_weight = 400;
     font_scale = 1.0;
-    color = "primary";
+    color = "on_surface";
 
     capsule = false;
+    capsule_radius = 0; # also squares the hover highlight
     hover_highlight = true;
     show_tooltip = true;
 
@@ -38,13 +42,14 @@
       style = "regular";
       show_labels = false;
       hide_when_empty = false;
-      capsule_radius = 10.0;
-      pill_scale = 0.72;
-      active_pill_size = 2.1;
+      separator = " ";
+      capsule_radius = 80.0;
+      pill_scale = 0.62;
+      active_pill_size = 1.0;
       inactive_pill_size = 1.0;
       focused_color = "primary";
-      occupied_color = "primary";
-      empty_color = "primary";
+      occupied_color = "on_surface";
+      empty_color = "outline_variant";
       urgent_color = "error";
       change_color_on_hover = true;
       focused_output_only = false;
@@ -54,8 +59,6 @@
     clock = {
       format = "{:%I:%M}";
       tooltip_format = "{:%A, %d %B %Y}";
-      font_weight = 700;
-      font_scale = 1.0;
     };
 
     tray = {
@@ -72,26 +75,18 @@
       hide_inactive = true;
     };
 
-    network = {
-      show_label = false;
-      peek = false;
-      peek_delay_ms = 100;
-      vpn_status = "both";
-      show_vpn_label = false;
-    };
-
-    bluetooth = {
-      hide_when_adapter_off = false;
-      show_label = true;
-      peek = false;
-      peek_delay_ms = 100;
-    };
+    # Drawn in dots by ../noctalia-plugins/dots
+    network.type = "akira/dots:network";
+    bluetooth.type = "akira/dots:bluetooth";
+    battery.type = "akira/dots:battery";
 
     volume = {
       show_glyph = true;
       show_label = true;
       hide_label_when_muted = false;
-      font_weight = 700;
+      custom_image = "${../noctalia-plugins/dots/volume.svg}";
+      custom_image_colorize = true;
+      mute_color = "on_surface_variant";
       actions = {
         left = "panel-toggle control-center audio";
         middle = "volume-mute";
@@ -100,31 +95,26 @@
       };
     };
 
-    battery = {
-      display_mode = "glyph";
-      show_label = true;
-      label_content = "percent";
-      font_weight = 700;
-    };
-
     session = {
       capsule = false;
+      custom_image = "${../noctalia-plugins/dots/power.svg}";
+      custom_image_colorize = true;
     };
   };
 
   shell = {
-    corner_radius_scale = 1.0;
+    corner_radius_scale = 0.0;
     circular_avatar = true;
     button_borders = true;
     input_borders = true;
-    popup_borders = false;
+    popup_borders = true;
     popup_shadows = false;
     card_borders = false;
-    font_family = "JetBrainsMono Nerd Font Propo";
+    font_family = font;
     panel = {
-      transparency_mode = "soft";
-      borders = false;
-      border_width = 0.0;
+      transparency_mode = "solid";
+      borders = true;
+      border_width = 1.0;
       shadow = false;
       control_center_placement = "floating";
       wallpaper_placement = "floating";
@@ -135,16 +125,42 @@
     };
   };
 
+  lockscreen = {
+    blur_intensity = 0.0;
+    tint_intensity = 0.0;
+  };
+
+  # Sits below the face on the wallpaper. Sizes are for 1920x1080 at scale 2.
+  lockscreen_widgets = {
+    widget_order = [ "lockscreen-login-box@eDP-1" ];
+    widget."lockscreen-login-box@eDP-1" = {
+      type = "login_box";
+      output = "eDP-1";
+      placement_width = 960.0;
+      placement_height = 540.0;
+      box_width = 810.0;
+      box_height = 196.0;
+      cx = 480.0;
+      cy = 428.0;
+      settings = {
+        background_opacity = 1.0;
+        background_radius = 0.0;
+        input_radius = 0.0;
+        show_unlock_hint = false; # would cover the face
+      };
+    };
+  };
+
   osd = {
-    background_opacity = 0.80;
-    border = false;
-    border_width = 0.0;
+    background_opacity = 1.0;
+    border = true;
+    border_width = 1.0;
     kinds.lock_keys = false;
   };
 
   notification = {
-    background_opacity = 0.80;
-    border = false;
-    border_width = 0.0;
+    background_opacity = 1.0;
+    border = true;
+    border_width = 1.0;
   };
 }

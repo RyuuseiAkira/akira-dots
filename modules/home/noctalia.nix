@@ -1,7 +1,23 @@
-{ inputs, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   barPreset = import ./noctalia-bars/akirabar.nix;
+
+  # Noctalia saves the wallpaper path, so it must not be a /nix/store path that changes.
+  face = "${config.xdg.dataHome}/wallpapers/face";
+
+  # Swaps the light and dark face with the theme. Any other wallpaper is left alone.
+  followMode = "${pkgs.writeShellScript "face-wallpaper" ''
+    case "$(noctalia msg wallpaper-get)" in
+      ${face}-*.png) noctalia msg wallpaper-set "${face}-$(noctalia msg theme-mode-get).png" ;;
+    esac
+  ''}";
 in
 {
   imports = [ inputs.noctalia.homeModules.default ];
@@ -9,12 +25,11 @@ in
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
+    customPalettes.Akira = import ./noctalia-palettes/akira.nix;
 
     settings = lib.recursiveUpdate barPreset {
       plugins = {
-        enabled = [
-
-        ];
+        enabled = [ "akira/dots" ];
         auto_update = "all";
       };
 
@@ -42,12 +57,16 @@ in
       };
 
       wallpaper.enabled = true;
-      theme.source = "wallpaper";
-      theme.wallpaper_scheme = "m3-tonal-spot";
+      wallpaper.default.path = "${face}-light.png";
+      hooks.started = followMode;
+      hooks.theme_mode_changed = followMode;
+      theme.source = "custom";
+      theme.custom_palette = "Akira";
+      theme.mode = "light";
 
       backdrop = {
         enabled = true;
-        blur_intensity = 0.5;
+        blur_intensity = 0.0;
         tint_intensity = 0.3;
       };
 
@@ -73,4 +92,7 @@ in
       };
     };
   };
+
+  xdg.dataFile."noctalia/plugins/dots".source = ./noctalia-plugins/dots;
+  xdg.dataFile."wallpapers".source = ./wallpapers;
 }

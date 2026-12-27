@@ -4,8 +4,8 @@
 
 // GLOBAL
 window-rule {
-  // Rounded corners for a modern look.
-  geometry-corner-radius 20
+  // Square corners, like the website and the bar.
+  geometry-corner-radius 0
 
   // Clips window contents to the rounded corner boundaries.
   clip-to-geometry true
@@ -34,8 +34,9 @@ window-rule {
 window-rule {
   match app-id="dev.noctalia.Noctalia"
   open-floating true
-  default-column-width { fixed 1080; }
-  default-window-height { fixed 920; }
+  // Proportions, because a fixed 1080x920 does not fit the laptop at scale 2.
+  default-column-width { proportion 0.9; }
+  default-window-height { proportion 0.9; }
 }
 
 // Float utility and dialog windows.

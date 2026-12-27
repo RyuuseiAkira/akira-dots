@@ -11,6 +11,7 @@
       appearance = {
         scheme = "Synced";
         theme_mode = "dark";
+        hide_logo = true;
       };
       cursor = {
         theme = hostVars.cursorTheme;
