@@ -59,13 +59,14 @@ akira-dots/
 │   └── home/                  # home-manager modules
 │       ├── desktop.nix        # cursor, udiskie, mime, qt
 │       ├── niri.nix           # ~/.config/niri/config.kdl
-│       ├── noctalia.nix       # polkit, idle, greeter sync
-│       ├── noctalia-bars/
-│       │   └── akirabar.nix   # bar preset
-│       ├── noctalia-palettes/
-│       │   └── akira.nix      # custom colors, accent follows the wallpaper
-│       ├── noctalia-plugins/
-│       │   └── dots/          # wi-fi, bluetooth & battery in dots
+│       ├── noctalia/
+│       │   ├── default.nix    # polkit, idle, greeter sync
+│       │   ├── bars/
+│       │   │   └── akirabar.nix # bar preset
+│       │   ├── palettes/
+│       │   │   └── akira.nix  # custom colors, accent follows the wallpaper
+│       │   └── plugins/
+│       │       └── dots/      # wi-fi, bluetooth & battery in dots
 │       ├── wallpapers/        # dot face, light & dark
 │       └── apps/
 │           ├── core.nix       # imv, mpv, zathura, cli tools

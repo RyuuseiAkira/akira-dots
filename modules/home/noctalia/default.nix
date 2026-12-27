@@ -7,7 +7,7 @@
 }:
 
 let
-  barPreset = import ./noctalia-bars/akirabar.nix;
+  barPreset = import ./bars/akirabar.nix;
 
   # Noctalia saves the wallpaper path, so it must not be a /nix/store path that changes.
   face = "${config.xdg.dataHome}/wallpapers/face";
@@ -19,8 +19,7 @@ let
     esac
   ''}";
 
-  palette =
-    name: accent: pkgs.writeText name (builtins.toJSON (import ./noctalia-palettes/akira.nix accent));
+  palette = name: accent: pkgs.writeText name (builtins.toJSON (import ./palettes/akira.nix accent));
   defaultPalette = palette "akira.json" "#f0441c";
   paletteFile = "${config.xdg.configHome}/noctalia/palettes/Akira.json";
 
@@ -147,8 +146,8 @@ in
     };
   };
 
-  xdg.dataFile."noctalia/plugins/dots".source = ./noctalia-plugins/dots;
-  xdg.dataFile."wallpapers".source = ./wallpapers;
+  xdg.dataFile."noctalia/plugins/dots".source = ./plugins/dots;
+  xdg.dataFile."wallpapers".source = ../wallpapers;
 
   # A plain file instead of customPalettes, because matchWallpaper rewrites it.
   home.activation.akiraPalette = lib.hm.dag.entryAfter [ "linkGeneration" ] ''

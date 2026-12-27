@@ -4,7 +4,7 @@
   imports = [
     ./desktop.nix
     ./niri.nix
-    ./noctalia.nix
+    ./noctalia
     ./apps
   ];
 

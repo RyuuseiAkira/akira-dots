@@ -207,7 +207,7 @@ nixosConfigurations = {
 2. **Pick light or dark** with `noctalia msg theme-mode-toggle` — the face wallpaper follows, and Noctalia's templates theme GTK, Qt, Kitty, fzf, Niri, Luciole, and more. *(GTK theming is intentionally handled by Noctalia, not Home Manager.)*
    Pick any other wallpaper and the accent color follows it; the rest of the palette stays the same. The face and pictures without color use the default orange.
 3. **Sync the login screen** *(optional)* — run `noctalia msg greeter-sync` for an immediate wallpaper and palette sync *(auto-sync is already enabled)*.
-4. **Configure monitors** *(multi-display / fractional scaling)* — run `nwg-displays`. It writes `~/.config/niri/monitor.kdl`, which is automatically included by `~/.config/niri/config.kdl`. The lock screen layout in `modules/home/noctalia-bars/akirabar.nix` is set for `eDP-1` at 1920x1080, scale 2; change the output name and sizes there if your display differs (`niri msg outputs` lists them).
+4. **Configure monitors** *(multi-display / fractional scaling)* — run `nwg-displays`. It writes `~/.config/niri/monitor.kdl`, which is automatically included by `~/.config/niri/config.kdl`. The lock screen layout in `modules/home/noctalia/bars/akirabar.nix` is set for `eDP-1` at 1920x1080, scale 2; change the output name and sizes there if your display differs (`niri msg outputs` lists them).
 5. **Apply future changes** — stage any new `.nix` files with `git add .` and run `switch` (alias for `nh os switch`).
 
 > [!TIP]

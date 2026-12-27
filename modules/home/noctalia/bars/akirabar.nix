@@ -75,7 +75,7 @@ in
       hide_inactive = true;
     };
 
-    # Drawn in dots by ../noctalia-plugins/dots
+    # Drawn in dots by ../plugins/dots
     network.type = "akira/dots:network";
     bluetooth.type = "akira/dots:bluetooth";
     battery.type = "akira/dots:battery";
@@ -84,7 +84,7 @@ in
       show_glyph = true;
       show_label = true;
       hide_label_when_muted = false;
-      custom_image = "${../noctalia-plugins/dots/volume.svg}";
+      custom_image = "${../plugins/dots/volume.svg}";
       custom_image_colorize = true;
       mute_color = "on_surface_variant";
       actions = {
@@ -97,7 +97,7 @@ in
 
     session = {
       capsule = false;
-      custom_image = "${../noctalia-plugins/dots/power.svg}";
+      custom_image = "${../plugins/dots/power.svg}";
       custom_image_colorize = true;
     };
   };
