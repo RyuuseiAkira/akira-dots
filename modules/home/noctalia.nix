@@ -27,14 +27,17 @@ in
         lock = {
           enabled = true;
           timeout = 500.0;
+          action = "lock";
         };
         screen-off = {
           enabled = true;
           timeout = 760.0;
+          action = "screen_off";
         };
         lock-and-suspend = {
           enabled = true;
           timeout = 1100.0;
+          action = "lock_and_suspend";
         };
       };
 
