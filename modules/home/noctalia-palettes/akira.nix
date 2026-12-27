@@ -1,7 +1,6 @@
-# Colors from the website: flat paper and ink, one orange accent.
+# Colors from the website: flat paper and ink, one accent.
+accent:
 let
-  accent = "#f0441c";
-
   variant =
     {
       paper,

@@ -63,7 +63,7 @@ akira-dots/
 │       ├── noctalia-bars/
 │       │   └── akirabar.nix   # bar preset
 │       ├── noctalia-palettes/
-│       │   └── akira.nix      # custom colors, light & dark
+│       │   └── akira.nix      # custom colors, accent follows the wallpaper
 │       ├── noctalia-plugins/
 │       │   └── dots/          # wi-fi, bluetooth & battery in dots
 │       ├── wallpapers/        # dot face, light & dark
