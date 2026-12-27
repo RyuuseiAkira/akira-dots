@@ -17,10 +17,9 @@ Modular **NixOS + Home Manager** flake for **Niri** and the **Noctalia** ecosyst
 
 ## Previews
 
-<!-- Drop screenshots into assets/ to populate these previews -->
 ![Desktop](assets/desktop.png)
 
-| Launcher & Overview | Noctalia Greeter |
+| Launcher | Noctalia Greeter |
 | :---: | :---: |
 | ![Launcher](assets/launcher.png) | ![Greeter](assets/greeter.png) |
 
@@ -45,6 +44,7 @@ akira-dots/
 ├── flake.nix                  # inputs & mkHost
 ├── flake.lock                 # pinned revisions
 ├── INSTALL.md                 # full setup & ISO guide
+├── assets/                    # readme screenshots
 ├── hosts/nixos/
 │   ├── default.nix            # host entry
 │   ├── vars.nix               # identity, locale & toggles
@@ -53,7 +53,7 @@ akira-dots/
 │   ├── nixos/                 # system modules
 │   │   ├── bootloader.nix     # limine + windows detect
 │   │   ├── core.nix           # base, audio, network, nh, zram
-│   │   ├── fonts.nix          # noto, emoji, cjk
+│   │   ├── fonts.nix          # noto, emoji, cjk, be vietnam pro
 │   │   ├── niri.nix           # niri, greeter, keyring
 │   │   └── users.nix          # user account
 │   └── home/                  # home-manager modules
@@ -62,6 +62,11 @@ akira-dots/
 │       ├── noctalia.nix       # polkit, idle, greeter sync
 │       ├── noctalia-bars/
 │       │   └── akirabar.nix   # bar preset
+│       ├── noctalia-palettes/
+│       │   └── akira.nix      # custom colors, light & dark
+│       ├── noctalia-plugins/
+│       │   └── dots/          # wi-fi, bluetooth & battery in dots
+│       ├── wallpapers/        # dot face, light & dark
 │       └── apps/
 │           ├── core.nix       # imv, mpv, zathura, cli tools
 │           ├── personal.nix   # optional user apps
