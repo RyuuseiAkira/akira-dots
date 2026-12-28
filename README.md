@@ -47,8 +47,7 @@ akira-dots/
 ├── assets/                    # readme screenshots
 ├── hosts/nixos/
 │   ├── default.nix            # host entry
-│   ├── vars.nix               # identity, locale & toggles
-│   └── hardware-configuration.nix
+│   └── vars.nix               # identity, locale & toggles
 ├── modules/
 │   ├── nixos/                 # system modules
 │   │   ├── bootloader.nix     # limine + windows detect
@@ -97,6 +96,9 @@ cp -r hosts/nixos hosts/<host>
 cp /etc/nixos/hardware-configuration.nix hosts/<host>/hardware-configuration.nix
 # Edit hosts/<host>/vars.nix and register <host> in flake.nix
 git add .
+# Git ignores the hardware config; let Nix see it without committing it
+git add -fN hosts/<host>/hardware-configuration.nix
+git update-index --assume-unchanged hosts/<host>/hardware-configuration.nix
 sudo nixos-rebuild boot --flake .#<host>
 reboot
 ```

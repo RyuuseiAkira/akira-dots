@@ -43,9 +43,13 @@ Follow [Host Configuration](#host-configuration) below to edit `hosts/<host>/var
 
 ```sh
 git add .
+git add -fN hosts/<host>/hardware-configuration.nix
+git update-index --assume-unchanged hosts/<host>/hardware-configuration.nix
 sudo nixos-rebuild boot --flake .#<host>
 reboot
 ```
+
+Git ignores `hardware-configuration.nix` because it only fits one machine, but flakes only see files Git knows about. The two extra commands let Nix see it without committing it. Run them once per clone.
 
 Using `boot` + `reboot` instead of `switch` avoids killing your current desktop session when transitioning display managers to **Noctalia Greeter** (`greetd`). `nixos-rebuild --flake` enables `nix-command` and `flakes` automatically.
 
@@ -149,8 +153,12 @@ Follow [Host Configuration](#host-configuration) below to edit `hosts/<host>/var
 
 ```sh
 git add .
+git add -fN hosts/<host>/hardware-configuration.nix
+git update-index --assume-unchanged hosts/<host>/hardware-configuration.nix
 nixos-install --flake /mnt/home/<user>/.config/nixos#<host>
 ```
+
+Git ignores `hardware-configuration.nix`; the two extra commands let Nix see it without committing it. Run them once per clone.
 
 `nixos-install --flake` enables flakes automatically and prompts you to set the **`root`** password when finished.
 

@@ -8,5 +8,8 @@ result-*
 # Ignore NixOS interactive test driver history
 **/.nixos-test-history
 
+# Ignore generated hardware config, each machine makes its own (see INSTALL.md)
+hardware-configuration.nix
+
 # Ignore local design/review scratch files
 .impeccable/
