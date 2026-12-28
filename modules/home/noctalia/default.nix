@@ -141,6 +141,7 @@ in
           "vscode"
           "fcitx5"
           "fzf"
+          "starship"
         ];
       };
     };
