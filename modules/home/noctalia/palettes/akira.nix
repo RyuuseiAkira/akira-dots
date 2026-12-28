@@ -1,4 +1,4 @@
-# Colors from the website: flat paper and ink, one accent.
+# Colors from the website: flat paper, ink and greys, plus one accent. No other hues.
 accent:
 let
   variant =
@@ -8,9 +8,21 @@ let
       soft,
       dot,
       raised,
-      error,
-      ansi,
+      black,
+      white,
     }:
+    let
+      # Errors and warnings use the accent, everything else stays grey.
+      ansi = {
+        inherit black white;
+        red = accent;
+        yellow = accent;
+        green = ink;
+        blue = soft;
+        magenta = soft;
+        cyan = soft;
+      };
+    in
     {
       primary = accent;
       on_primary = "#141414";
@@ -18,8 +30,8 @@ let
       on_secondary = paper;
       tertiary = soft;
       on_tertiary = paper;
-      inherit error;
-      on_error = paper;
+      error = accent;
+      on_error = "#141414";
       surface = paper;
       on_surface = ink;
       surface_container = raised;
@@ -50,17 +62,8 @@ in
     soft = "#64686a";
     dot = "#c3c8c9";
     raised = "#e6e9e9";
-    error = "#b00030";
-    ansi = {
-      black = "#141414";
-      red = "#b00030";
-      green = "#3f6b2e";
-      yellow = "#855b00";
-      blue = "#2f5f93";
-      magenta = "#7d4283";
-      cyan = "#256b72";
-      white = "#64686a";
-    };
+    black = "#141414";
+    white = "#64686a";
   };
 
   dark = variant {
@@ -69,16 +72,7 @@ in
     soft = "#969b9d";
     dot = "#3d4142";
     raised = "#232525";
-    error = "#f2385a";
-    ansi = {
-      black = "#3d4142";
-      red = "#ff5c7a";
-      green = "#8fbf7a";
-      yellow = "#e0b050";
-      blue = "#7fb0e0";
-      magenta = "#c79acb";
-      cyan = "#78c0c6";
-      white = "#f3f4f4";
-    };
+    black = "#3d4142";
+    white = "#f3f4f4";
   };
 }
