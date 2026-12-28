@@ -3,6 +3,7 @@
 {
   imports = [
     ./core.nix
+    ./fastfetch.nix
     ./git.nix
     ./kitty.nix
     ./luciole.nix

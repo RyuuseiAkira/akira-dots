@@ -9,7 +9,6 @@
     pwvucontrol
     nwg-displays
     btop
-    fastfetch
     ripgrep
     fd
     eza
