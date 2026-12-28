@@ -32,7 +32,7 @@ Modular **NixOS + Home Manager** flake for **Niri** and the **Noctalia** ecosyst
 | **Display Manager** | [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) (`greetd`) |
 | **Bootloader** | [Limine](https://limine-bootloader.org/) *(Catppuccin Latte, auto-detects Windows)* |
 | **File Manager** | [Luciole](https://github.com/noctalia-dev/luciole) |
-| **Terminal & Shell** | Kitty + Zsh *(Starship, Atuin, fzf-tab, zoxide, krabby)* |
+| **Terminal & Shell** | Kitty + Zsh *(Starship, Atuin, fzf-tab, zoxide)* |
 | **Audio & Hardware** | PipeWire, UPower, Power Profiles Daemon, UDisks2 + `udiskie` |
 | **Input Method** | Fcitx5 + Unikey *(optional)* |
 | **CLI Helper** | `nh` *(with weekly GC)* |

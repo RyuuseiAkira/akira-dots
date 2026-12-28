@@ -3,7 +3,6 @@
 {
   home.packages = [
     pkgs.zsh-completions
-    pkgs.krabby
   ];
 
   programs.zsh = {
@@ -175,8 +174,18 @@
       fi
       unset _noctalia_fzf_theme
 
-      # Show a random Pokemon sprite on interactive terminal startup
-      [[ -t 1 ]] && krabby random --no-title
+      # Show the website's face on startup, with the cheeks in Noctalia's accent
+      if [[ -t 1 ]]; then
+        _accent="$(awk '$1 == "cursor" { print $2 }' "''${XDG_CONFIG_HOME:-$HOME/.config}/kitty/themes/noctalia.conf" 2>/dev/null)"
+        _cheek="%F{''${_accent:-red}}██████%f"
+        print
+        repeat 5 print "    ██████              ██████"
+        print
+        print -P "''${_cheek}      ██      ██      ''${_cheek}"
+        print "              ██████"
+        print
+        unset _accent _cheek
+      fi
     '';
   };
 
