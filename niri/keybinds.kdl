@@ -133,6 +133,12 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
+    // Mod+Z + move cursor (move window) and Mod+X + move cursor (resize window)
+    // are handled via services.keyd in modules/nixos/keyd.nix (toggle with
+    // features.niriCursorDrag in hosts/nixos/vars.nix) by emitting
+    // Mod+MouseLeft / Mod+MouseRight. Avoid binding Mod+Z, Mod+X,
+    // Mod+MouseLeft, or Mod+MouseRight here so those gestures keep working.
+
     // Move the focused window between the floating and the tiling layout.
     Mod+W       { toggle-window-floating; }
     Mod+Shift+W { switch-focus-between-floating-and-tiling; }

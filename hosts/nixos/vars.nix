@@ -27,5 +27,6 @@ rec {
     printing = true;       # CUPS printing support
     fcitx5Unikey = true;   # Vietnamese input method (Fcitx5 + Unikey)
     personalApps = true;   # My personal installed apps
+    niriCursorDrag = true; # Mod+Z (move) / Mod+X (resize) window with cursor via keyd
   };
 }

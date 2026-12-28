@@ -13,3 +13,4 @@ hardware-configuration.nix
 
 # Ignore local design/review scratch files
 .impeccable/
+hosts/nixos/hardware-configuration.nix
